@@ -100,3 +100,10 @@ informes del mes/
 # Bytecode de Python (scripts auxiliares de .claude/)
 __pycache__/
 *.pyc
+
+# Registro interno de seguridad: se mantiene en disco, no se publica (repositorio público)
+docs/SEGURIDAD_PENDIENTE.md
+
+# Informe interno de brechas de seguridad: se mantiene en disco, no se publica (repositorio público)
+INFORME_BRECHAS_PALANTIR.md
+
