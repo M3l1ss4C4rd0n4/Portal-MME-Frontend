@@ -128,7 +128,7 @@
 ## 🔵 LOCAL FILES (Not SharePoint-Synced)
 
 ### Resumen_Implementación.xlsx
-- **Location:** `/home/admonctrlxm/server/data/base_de_datos_comunidades_energeticas/`
+- **Location:** `~/server/data/base_de_datos_comunidades_energeticas/`
 - **Destination:** `comunidades` schema (2 tables)
 - **Handler:** `etl_comunidades()` in `etl_nuevos_dashboards.py`
 - **Tables:**

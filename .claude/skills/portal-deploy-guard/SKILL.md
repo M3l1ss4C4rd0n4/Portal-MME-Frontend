@@ -20,7 +20,7 @@ description: "Reglas obligatorias de deploy y producción del Portal Dirección 
 
 ```bash
 # ✅ ÚNICO camino permitido en producción
-cd /home/admonctrlxm/portal-direccion-mme
+cd ~/portal-direccion-mme
 ./scripts/deploy.sh
 ```
 
@@ -89,7 +89,7 @@ Si el servidor responde **200** pero la página está **blanca para todos**:
 1. **Hipótesis principal:** build sin restart (asset mismatch)
 2. Comparar timestamps:
    ```bash
-   stat -c '%y' /home/admonctrlxm/portal-direccion-mme/.next/BUILD_ID
+   stat -c '%y' ~/portal-direccion-mme/.next/BUILD_ID
    pm2 show portal-mme | grep "created at"
    ```
    Si BUILD_ID es **más nuevo** que `created at` de PM2 → mismatch confirmado.

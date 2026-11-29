@@ -1,6 +1,6 @@
 # Catálogo de Fuentes de Datos con SLA
 
-> **Ubicación:** `/home/admonctrlxm/portal-direccion-mme/.knowledge/data-sources.md`
+> **Ubicación:** `~/portal-direccion-mme/.knowledge/data-sources.md`
 > **Actualizar cuando:** Se agregue una nueva fuente de datos o cambie un SLA
 
 | Fuente | SLA | Frecuencia real | Fallback | Owner | Riesgo si falla |

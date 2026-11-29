@@ -99,9 +99,9 @@ Next.js 16.2.1 · TypeScript · Tailwind · Nivo · PostgreSQL · FastAPI (Pytho
 - Lógica de KPIs y formato en `src/lib/` — cubrir con tests Vitest.
 
 ### Python / FastAPI
-- Endpoints: `/home/admonctrlxm/server/api/v1/routes/`.
-- Servicios: `/home/admonctrlxm/server/domain/services/`.
-- Siempre usar venv: `/home/admonctrlxm/server/venv/`.
+- Endpoints: `~/server/api/v1/routes/`.
+- Servicios: `~/server/domain/services/`.
+- Siempre usar venv: `~/server/venv/`.
 - Header requerido: `X-API-Key`.
 
 ### Base de datos

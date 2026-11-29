@@ -88,8 +88,8 @@ ANTES de crear CUALQUIER `.md`:
 
 ```bash
 # N1 — Runtime
-cd /home/admonctrlxm/server && pytest tests/ -q --tb=no
-cd /home/admonctrlxm/portal-direccion-mme && npm run build 2>&1 | tail -5
+cd ~/server && pytest tests/ -q --tb=no
+cd ~/portal-direccion-mme && npm run build 2>&1 | tail -5
 curl -s http://localhost:8000/health | head -1
 pm2 status --no-color
 
@@ -172,5 +172,5 @@ Documental:
 ---
 
 *Skill Pack Compacto — v1.0*
-*Para el detallado completo, ver `SKILL_PACK_DETALLADO.md`*
+*Para el detallado completo, ver `SKILL_PACK_V5.0.md`*
 *Para scripts ejecutables, ver `scripts/agent-tools/`*

@@ -1,6 +1,6 @@
 # Base de Conocimiento de Errores Comunes
 
-> **Ubicación:** `/home/admonctrlxm/portal-direccion-mme/.knowledge/errors.md`
+> **Ubicación:** `~/portal-direccion-mme/.knowledge/errors.md`
 > **Regla:** Después de CADA tarea con resultado FALLIDO o PARCIAL, crear o actualizar una entrada aquí.
 
 ---
@@ -45,7 +45,7 @@
 - Contexto: Tarea de 6 horas dividida en dos sesiones
 - Síntoma: En la segunda sesión no se pudo verificar post-cambio porque `/tmp/diag_*.md` fue eliminado por el sistema
 - Causa raíz: Se usó `/tmp/` para una tarea > 4 horas. El sistema limpió el archivo entre sesiones.
-- Prevención: Tareas > 4 horas deben usar `/home/admonctrlxm/diagnostics/` en lugar de `/tmp/`.
+- Prevención: Tareas > 4 horas deben usar `~/diagnostics/` en lugar de `/tmp/`.
 - Ajuste en Jerarquía de Verdad: Ninguno — ya estaba en Skill 0 Fase 6
 - DT-XXX relacionado: —
 

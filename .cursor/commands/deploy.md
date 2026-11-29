@@ -12,7 +12,7 @@ Ejecuta el deploy de producción del portal. **Obligatorio leer** `.claude/skill
 1. Confirmar que hay cambios que desplegar (opcional: `git status`, `git log -1 --oneline`)
 2. Ejecutar desde el proyecto:
    ```bash
-   cd /home/admonctrlxm/portal-direccion-mme && ./scripts/deploy.sh
+   cd ~/portal-direccion-mme && ./scripts/deploy.sh
    ```
 3. Si el build falla, el script restaura el backup — **no improvisar pasos manuales**
 4. Post-deploy — verificar:

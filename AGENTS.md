@@ -326,7 +326,7 @@ pm2 logs portal-mme --lines 100
 **Un solo comando. No desglosar en pasos manuales:**
 
 ```bash
-cd /home/admonctrlxm/portal-direccion-mme
+cd ~/portal-direccion-mme
 ./scripts/deploy.sh      # backup + build + restart + verificación de APIs y recursos
 ```
 
@@ -424,12 +424,12 @@ npm run build --verbose
 
 ## 📞 Contacto
 
-- **Desarrollador Principal:** [Tu nombre/email]
-- **Repositorio:** [URL]
+- **Elaboró:** Melissa Cardona Navarro · Dirección de Energía
+- **Repositorio:** `git@github.com:M3l1ss4C4rd0n4/Portal-MME-Frontend.git`
 
 ---
 
-*Documento actualizado: 31 de marzo de 2026*
+*Documento actualizado: 29 de noviembre de 2026*
 
 ---
 
@@ -468,7 +468,7 @@ npm run build --verbose
 **Comando slash:** `/deploy` → `.cursor/commands/deploy.md` · `.claude/commands/deploy.md` · `.github/prompts/deploy.prompt.md`
 
 ### Skills de Producción (`/skills/`)
-48 skills disponibles en el directorio `/skills/` del proyecto. Cada uno tiene su propio `SKILL.md`.
+La carpeta `skills/` conserva material local de apoyo (hoy solo `skills/ppt/`); no es una biblioteca de 48 skills. Las skills operativas del proyecto son las de `.claude/skills/` (`portal-deploy-guard`, `ui-ux-pro-max`).
 Usar para: búsqueda web, generación de imágenes/video/audio, documentos (xlsx/pdf/docx/ppt), gráficas, finanzas, contenido, investigación.
 
 **Ver catálogo completo en:** `.github/copilot-instructions.md` sección "📦 Skills Disponibles"

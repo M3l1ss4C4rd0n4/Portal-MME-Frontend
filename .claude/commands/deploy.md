@@ -9,7 +9,7 @@ description: Deploy seguro a producci√≥n del Portal MME (build + PM2 restart at√
 ## Ejecutar
 
 ```bash
-cd /home/admonctrlxm/portal-direccion-mme && ./scripts/deploy.sh
+cd ~/portal-direccion-mme && ./scripts/deploy.sh
 ```
 
 ## Prohibido

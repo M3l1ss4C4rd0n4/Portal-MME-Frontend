@@ -6,7 +6,7 @@
 > La física del hardware manda, y la aritmética de los LLMs miente.
 >
 > **Aplicable a:** Portal Dirección MME Frontend (Next.js 15 + React 19 + TypeScript estricto + Tailwind v4)
-> **Backend referencia:** `/home/admonctrlxm/server/SKILL_PACK_V5.0.md`
+> **Backend referencia:** `~/server/SKILL_PACK_V5.0.md`
 > **Fecha:** 2026-05-02
 
 ---
@@ -26,7 +26,7 @@ $ pwd
 **PASO 2: Cargar reglas específicas del proyecto**
 
 **PROYECTO = FRONTEND:**
-- Leer: `/home/admonctrlxm/portal-direccion-mme/AGENTS.md`
+- Leer: `~/portal-direccion-mme/AGENTS.md`
 - Build: `npm run build`
 - Tests: `npx tsc --noEmit` (no hay tests unitarios aún)
 - Servicio: `pm2 restart portal-mme`
@@ -35,9 +35,9 @@ $ pwd
 - DB: `getPool()` de `src/lib/db.ts`
 
 **PROYECTO = BACKEND:**
-- Leer: `/home/admonctrlxm/server/AGENTS.md`
+- Leer: `~/server/AGENTS.md`
 - Build: `python -m py_compile` (por archivo) + `pytest`
-- Tests: `cd /home/admonctrlxm/server && pytest tests/ -q --tb=no`
+- Tests: `cd ~/server && pytest tests/ -q --tb=no`
 - Servicio: `systemctl restart portal-api.service`
 - Health: `curl http://localhost:8000/health`
 - God file: `core/container.py` (575 nodos)
@@ -71,7 +71,7 @@ psql -d portal_energetico -c "
 " > /tmp/table_sizes_cache.txt
 
 # 3. Leer errores recientes (si existe)
-cat /home/admonctrlxm/portal-direccion-mme/.knowledge/errors.md 2>/dev/null | tail -30
+cat ~/portal-direccion-mme/.knowledge/errors.md 2>/dev/null | tail -30
 
 # 4. Verificar estado de servicios (baseline rápido)
 pm2 status --no-color 2>/dev/null | grep -E "portal"
@@ -198,7 +198,7 @@ Donde:
 Antes de calcular Score, buscar la tarea en `PROPUESTA_MAESTRA.md`:
 
 ```bash
-grep -n "[palabra clave de la tarea]" /home/admonctrlxm/portal-direccion-mme/PROPUESTA_MAESTRA.md
+grep -n "[palabra clave de la tarea]" ~/portal-direccion-mme/PROPUESTA_MAESTRA.md
 ```
 
 - **DT-001 a DT-004 (Crítica):** Urgencia automáticamente = 4 mínimo
@@ -231,7 +231,7 @@ grep -n "[palabra clave de la tarea]" /home/admonctrlxm/portal-direccion-mme/PRO
 ```
 FASE 0: CONTEXTUALIZAR
 ├─ 0.1 Leer PROPUESTA_MAESTRA.md y buscar si la tarea actual está listada
-│   grep -n "[palabra clave]" /home/admonctrlxm/portal-direccion-mme/PROPUESTA_MAESTRA.md
+│   grep -n "[palabra clave]" ~/portal-direccion-mme/PROPUESTA_MAESTRA.md
 ├─ 0.2 Si aparece con un DT-XXX:
 │   ├── DT-001 a DT-004 (Crítica): Riesgo_base = 5.0, requiere plan escrito SIEMPRE
 │   ├── DT-005 a DT-011 (Media): Riesgo_base = 2.5, requiere plan recomendado
@@ -313,7 +313,7 @@ Si Fase 1 excede 10 min: guardar lo que se tenga en `/tmp/diag_*.md`, reportar "
 ```
 FASE 2: PALPAR → ¿Qué puedo verificar con NIVEL 2 (AST)?
 ├─ grep -rn "NombreFuncion" src/ --include="*.tsx" --include="*.ts" -B5 -A5
-├─ grep -rn "NombreServicio" /home/admonctrlxm/server/ --include="*.py" -B5 -A5
+├─ grep -rn "NombreServicio" ~/server/ --include="*.py" -B5 -A5
 ├─ python -c "from modulo import Clase; print(dir(Clase))" → /tmp/palpar_exports.txt
 ├─ npx tsc --noEmit --listFiles 2>&1 | tail -50 > /tmp/palpar_tsc.txt
 ├─ Si toca imports: python -c "from A import X; from B import Y; print('OK')"
@@ -342,7 +342,7 @@ Si Fase 2 excede 15 min: detener, guardar hallazgos parciales, decidir con lo qu
 
 ```
 FASE 3: MAPEAR → ¿Qué me dice el GRAFO como MAPA (no como VERDAD)?
-├─ cat /home/admonctrlxm/server/graphify-out/GRAPH_REPORT.md | head -80
+├─ cat ~/server/graphify-out/GRAPH_REPORT.md | head -80
 ├─ Identificar:
 │  ├─ Hubs (nodos con >20 aristas) — probable god file o god service
 │  ├─ Comunidades (clusters de nodos altamente acoplados)
@@ -444,12 +444,12 @@ FASE 6: PERSISTIR → Guardar estado en ARCHIVO, NO en memoria
 │   → /tmp se limpia solo, pero la tarea termina antes de que eso pase
 │
 ├── Tarea 4-8 horas:
-│   → /home/admonctrlxm/diagnostics/diag_[tarea].md
-│   → Crear directorio si no existe: mkdir -p /home/admonctrlxm/diagnostics/
-│   → Limpiar al finalizar: rm /home/admonctrlxm/diagnostics/diag_[tarea].md
+│   → ~/diagnostics/diag_[tarea].md
+│   → Crear directorio si no existe: mkdir -p ~/diagnostics/
+│   → Limpiar al finalizar: rm ~/diagnostics/diag_[tarea].md
 │
 ├── Tarea > 8 horas (subdividida en sesiones):
-│   → /home/admonctrlxm/diagnostics/diag_[tarea]_SESION[N].md
+│   → ~/diagnostics/diag_[tarea]_SESION[N].md
 │   → Una archivo por sesión, numerado
 │   → Cada sesión comienza leyendo el archivo de la sesión anterior
 │   → NO limpiar hasta que la última sesión termine con ✅
@@ -457,7 +457,7 @@ FASE 6: PERSISTIR → Guardar estado en ARCHIVO, NO en memoria
 └── Tarea FALLIDA (cualquier duración):
     → CONSERVAR el archivo para post-mortem
     → Renombrar a: diag_[tarea]_FAILED_YYYYMMDD.md
-    → Ubicación: /home/admonctrlxm/diagnostics/post-mortem/
+    → Ubicación: ~/diagnostics/post-mortem/
 ```
 
 **REGLA:** Al iniciar Fase 7 (MONITOREAR), si el archivo de diagnóstico no existe en la ubicación esperada, buscar en las 3 ubicaciones posibles (`/tmp/`, `diagnostics/`, `diagnostics/post-mortem/`). Si no está en ninguna: **ESCALAR AL HUMANO.**
@@ -1246,7 +1246,7 @@ Si hay discrepancia Y el método fue C o D:
 
 1. IDENTIFICAR si corre en Celery Beat:
    ```bash
-   grep -r "nombre_etl" /home/admonctrlxm/server/tasks/
+   grep -r "nombre_etl" ~/server/tasks/
    ```
    → Si aparece: RIESGO MÁXIMO
 
@@ -1385,8 +1385,8 @@ check_orphans() {
 # ═══ NIVEL 1: RUNTIME ═══
 
 # Tests
-cd /home/admonctrlxm/server && pytest tests/ -q --tb=no
-cd /home/admonctrlxm/portal-direccion-mme && npm run build 2>&1 | tail -5
+cd ~/server && pytest tests/ -q --tb=no
+cd ~/portal-direccion-mme && npm run build 2>&1 | tail -5
 
 # Health
 curl -s http://localhost:8000/health | head -1
@@ -1405,7 +1405,7 @@ systemctl status portal-api.service --no-pager | grep "Active"
 
 # ═══ NIVEL 3: INFERENCIA ═══
 
-cat /home/admonctrlxm/server/graphify-out/GRAPH_REPORT.md | head -80
+cat ~/server/graphify-out/GRAPH_REPORT.md | head -80
 
 # ═══ PERSISTENCIA ═══
 
@@ -1466,7 +1466,7 @@ SI NO PASA LAS 5 PREGUNTAS → NO CREAR EL ARCHIVO.
 ### 11.3 Ubicación Canónica de Documentación (NO inventar rutas)
 
 ```
-/home/admonctrlxm/server/
+~/server/
 ├── README.md                    # Estado actual del backend
 ├── AGENTS.md                    # Reglas para agentes
 ├── docs/
@@ -1476,7 +1476,7 @@ SI NO PASA LAS 5 PREGUNTAS → NO CREAR EL ARCHIVO.
 │   └── ADRs/                    # Architecture Decision Records
 └── [NO otros .md fuera de estas ubicaciones]
 
-/home/admonctrlxm/portal-direccion-mme/
+~/portal-direccion-mme/
 ├── README.md                    # Estado actual del frontend
 ├── AGENTS.md                    # Reglas para agentes
 └── [NO otros .md fuera de estas ubicaciones]
@@ -1720,7 +1720,7 @@ grep -n "fmtCOP\|HomeSlider\|formateador" PROPUESTA_MAESTRA.md
 
 Baseline de código:
 ```bash
-$ cd /home/admonctrlxm/portal-direccion-mme && npm run build 2>&1 | tail -5
+$ cd ~/portal-direccion-mme && npm run build 2>&1 | tail -5
   ▲ Next.js 16.2.1
   ✓ Compiled successfully
   ✓ Linting and checking validity of types
@@ -2020,7 +2020,7 @@ Formato obligatorio en cada diag_*.md (completar DESPUÉS de Fase 7):
 
 ### 13.2 Base de Conocimiento de Errores Comunes
 
-Ubicación: `/home/admonctrlxm/portal-direccion-mme/.knowledge/errors.md`
+Ubicación: `~/portal-direccion-mme/.knowledge/errors.md`
 
 Formato:
 
@@ -2128,7 +2128,7 @@ export function KPIWithDegradedMode({ data, fallback, quality }) {
 
 ### 14.4 Catálogo de Fuentes de Datos con SLA
 
-Ubicación: `/home/admonctrlxm/portal-direccion-mme/.knowledge/data-sources.md`
+Ubicación: `~/portal-direccion-mme/.knowledge/data-sources.md`
 
 ```markdown
 | Fuente | SLA | Frecuencia real | Fallback | Owner |
@@ -2157,7 +2157,7 @@ Ubicación: `/home/admonctrlxm/portal-direccion-mme/.knowledge/data-sources.md`
 
 ### 15.2 Valores de Referencia Regulatorios
 
-Ubicación: `/home/admonctrlxm/portal-direccion-mme/.knowledge/regulatory-fixtures/`
+Ubicación: `~/portal-direccion-mme/.knowledge/regulatory-fixtures/`
 
 ```json
 // losses_nt_fixture_2024.json
@@ -2235,7 +2235,7 @@ if git diff --cached --name-only | grep -q "core/container.py"; then
 fi
 
 # 3. Build de Next.js
-cd /home/admonctrlxm/portal-direccion-mme
+cd ~/portal-direccion-mme
 npm run build
 if [ $? -ne 0 ]; then
   echo "ERROR: Build falló"
@@ -2427,8 +2427,8 @@ print('No static cycle')
 "
 
 # Detectar ciclos lógicos (Container inyección)
-grep -n "commercial_service\|CommercialService" /home/admonctrlxm/server/core/container.py | head -20
-grep -n "generation_service\|GenerationService" /home/admonctrlxm/server/core/container.py | head -20
+grep -n "commercial_service\|CommercialService" ~/server/core/container.py | head -20
+grep -n "generation_service\|GenerationService" ~/server/core/container.py | head -20
 # Si ambas listas tienen referencias mutuas → ciclo lógico confirmado
 ```
 
@@ -2441,7 +2441,7 @@ grep -n "generation_service\|GenerationService" /home/admonctrlxm/server/core/co
 | **portal-mme** | Next.js (frontend) | 3000 | `curl http://localhost:3000/` | `pm2 logs portal-mme` |
 | **portal-api** | FastAPI (backend, systemd) | 8000 | `curl http://localhost:8000/health` | `journalctl -u portal-api.service --no-pager -n 50` |
 | **whatsapp-bot** | FastAPI + venv | 8001 | `curl http://localhost:8001/health` | `systemctl status whatsapp-bot --no-pager` |
-| **telegram-polling** | Python polling | — | `systemctl status telegram-polling --no-pager` | `/home/admonctrlxm/server/logs/telegram.log` |
+| **telegram-polling** | Python polling | — | `systemctl status telegram-polling --no-pager` | `~/server/logs/telegram.log` |
 
 **RESTRICCIÓN:** whatsapp-bot.service tiene venv ANIDADO (PROHIBIDO mover sin coordinar multi-equipo). DT-009 PAUSED.
 
@@ -2502,7 +2502,7 @@ echo "=== WhatsApp Bot Health ===" && systemctl is-active whatsapp-bot && echo "
 
 **PROBLEMA DETECTADO:** Sin patrón documentado. Algunos usan `backendGet()` (llamada HTTP a FastAPI), otros usan `getPool()` (directo a PostgreSQL).
 
-**SOLUCIÓN:** Ver `/home/admonctrlxm/portal-direccion-mme/.knowledge/bff-patterns.md` para estandarización.
+**SOLUCIÓN:** Ver `~/portal-direccion-mme/.knowledge/bff-patterns.md` para estandarización.
 
 **RIESGO:** Cambios en estas routes sin patrón claro pueden romper múltiples dashboards simultáneamente.
 
@@ -2510,7 +2510,7 @@ echo "=== WhatsApp Bot Health ===" && systemctl is-active whatsapp-bot && echo "
 
 ### A.7 Knowledge Base Local
 
-Ubicación: `/home/admonctrlxm/portal-direccion-mme/.knowledge/`
+Ubicación: `~/portal-direccion-mme/.knowledge/`
 
 | Archivo | Propósito | Refresco |
 |---|---|---|

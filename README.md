@@ -3,7 +3,7 @@
 <div align="center">
 
 ![Portal Dirección MME](https://img.shields.io/badge/Portal-Dirección%20MME-blue)
-![Next.js](https://img.shields.io/badge/Next.js-16.2.1-black)
+![Next.js](https://img.shields.io/badge/Next.js-16.2.12-black)
 ![React](https://img.shields.io/badge/React-19.2.4-61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB)
@@ -11,6 +11,9 @@
 
 **Dashboard Ejecutivo de la Dirección de Energía Eléctrica**  
 Ministerio de Minas y Energía - República de Colombia
+
+**Elaboró:** Melissa Cardona Navarro · Dirección de Energía  
+**Última actualización:** 29 de noviembre de 2026
 
 </div>
 
@@ -43,6 +46,7 @@ El **Portal de Dirección MME** es una plataforma de business intelligence que i
 | **Dashboard Legacy** | Dash (Python) | 8050 | 17 tableros analíticos legacy |
 | **Base de Datos** | PostgreSQL 16 | 5432 | Almacenamiento centralizado |
 | **Cache** | Redis | 6379 | Cache de consultas frecuentes |
+| **App Android (demostración)** | Capacitor | — | APK de demostración, no publicada en tienda |
 
 ### Dashboards Disponibles
 
@@ -51,6 +55,12 @@ El **Portal de Dirección MME** es una plataforma de business intelligence que i
 > (`src/lib/featureFlags.ts`) que oculta de la navegación, el carrusel y las rutas `/hidrocarburos/*`
 > todo lo de Hidrocarburos — el contenido se oculta, no se elimina: el ETL de SICOM y los datos en
 > Postgres siguen activos. El 28-oct se agregó el tablero IPEM.
+>
+> **Novedades de noviembre de 2026:** vistas móviles para pantallas de 360 px en los tableros,
+> PWA instalable (`src/app/manifest.ts`, `public/sw.js`) y una **aplicación Android de demostración**
+> distribuida como APK, **no publicada en tienda**. El Asistente incorpora historial de chats y
+> filtro por período. Next.js se actualizó a 16.2.12 y las rutas de API dejaron de devolver al
+> navegador el texto de error interno.
 
 | Dashboard | Estado | Fuente de Datos | Descripción |
 |-----------|--------|-----------------|-------------|
@@ -132,7 +142,7 @@ El **Portal de Dirección MME** es una plataforma de business intelligence que i
 
 | Categoría | Tecnología | Versión | Uso |
 |-----------|------------|---------|-----|
-| Framework | Next.js | 16.2.1 | App Router, Server Components |
+| Framework | Next.js | 16.2.12 | App Router, Server Components |
 | UI Library | React | 19.2.4 | Componentes interactivos |
 | Lenguaje | TypeScript | 5.0 | Tipado estático |
 | Estilos | Tailwind CSS | 4.0 | Utility-first CSS |
@@ -298,10 +308,10 @@ server/
 │   │   └── ... (29+ endpoints)
 │   └── dependencies.py      # Inyección FastAPI
 │
-├── interface/               (17 archivos) [LEGACY]
+├── interface/               (46 archivos) [LEGACY]
 │   └── pages/               # Páginas Dash legacy
 │
-├── etl/                     (17 archivos)
+├── etl/                     (36 archivos)
 │   ├── etl_todas_metricas_xm.py      # Cada 6 horas
 │   ├── etl_xm_to_postgres.py         # Backfill manual
 │   ├── etl_nuevos_dashboards.py      # Presupuesto, comunidades
@@ -309,8 +319,8 @@ server/
 │   ├── etl_losses_detailed.py        # 10 prints ⚠️
 │   └── validaciones_rangos.py        # 2 prints ⚠️
 │
-└── tests/                   (42 archivos)
-    ├── unit/                (35 archivos)
+└── tests/                   (73 archivos)
+    ├── unit/                (60 archivos)
     ├── integration/         (0 archivos) ⚠️ FALTAN
     └── e2e/                 (0 archivos) ⚠️ FALTAN
 ```
@@ -507,7 +517,7 @@ COLOMBIA_SOLAR_XLSX=<ruta-al-excel>          # fuente del tablero Colombia Solar
 
 ## Despliegue
 
-### Producción (Srvwebprdctrlxm)
+### Producción (servidor de la Dirección de Energía)
 
 #### Servicios Systemd
 
@@ -531,11 +541,10 @@ sudo systemctl restart celery-beat
 
 #### PM2 (Frontend)
 
-> **Seguridad (29-sep):** Next.js escuchaba antes en todas las interfaces (`0.0.0.0`), alcanzable
-> directamente sin pasar por nginx (sin TLS ni cabeceras de seguridad). Desde el commit `15935f2`
-> arranca con `-H 127.0.0.1` (ver `ecosystem.config.js`) — ya no es alcanzable fuera del servidor,
-> solo vía `nginx`. Si se cambia `ecosystem.config.js` hay que `pm2 delete portal-mme && pm2 start
-> ecosystem.config.js` (restart solo no recarga los `args` del proceso).
+> **Seguridad:** Next.js escucha solo en loopback (`-H 127.0.0.1`, ver `ecosystem.config.js`) y no
+> es alcanzable fuera del servidor; todo el tráfico entra por `nginx`. Si se cambia
+> `ecosystem.config.js` hay que `pm2 delete portal-mme && pm2 start ecosystem.config.js` (un
+> `restart` no recarga los `args` del proceso).
 
 ```bash
 # Status
@@ -707,7 +716,7 @@ python etl/etl_todas_metricas_xm.py --verbose
   (2), `useDiagnosticosIA.ts` (1) y `useHomeSlider.ts` (1), todos con uso real confirmado.
 - `src/components/dashboard/` — **no está vacío**: `Card.tsx` y `KpiChip.tsx` tienen 15+
   importadores reales en distintos dashboards.
-- `/home/admonctrlxm/documentacion-tecnica/` **no contiene** ninguno de los 5 archivos listados
+- `~/documentacion-tecnica/` **no contiene** ninguno de los 5 archivos listados
   abajo — solo tiene `SKILL_PACK_CLAUDE.md` y una subcarpeta `manual tecnico/` con el manual de
   accesos en `.docx`. Los 5 archivos de arquitectura/grafo nunca se generaron o se borraron; no
   enlazar a ellos como si existieran.
@@ -718,11 +727,11 @@ python etl/etl_todas_metricas_xm.py --verbose
 
 - [Guía de Onboarding](./docs/GUIA_ONBOARDING.md) *(backend — este frontend no tiene copia propia; usar la del repo `server`)*
 - [Troubleshooting](./docs/GUIA_TROUBLESHOOTING.md) *(backend)*
-- [API Documentation](./docs/GUIA_USO_API.md) *(backend, reescrita 2026-09-30, 115 endpoints reales)*
+- [API Documentation](./docs/GUIA_USO_API.md) *(backend, reescrita 2026-09-30, 117 endpoints reales)*
 
 > Los 4 enlaces que había aquí apuntaban a `./docs/...` de **este** repo, pero `docs/` en el
 > frontend solo tiene un `.json` de grafo — esos archivos viven en el repo `server`
-> (`/home/admonctrlxm/server/docs/`). Corregido 2026-09-30; se retiró "Arquitectura Detallada"
+> (`~/server/docs/`). Corregido 2026-09-30; se retiró "Arquitectura Detallada"
 > porque `ARQUITECTURA_E2E.md` no existe en ninguno de los dos repos.
 
 ---
@@ -732,9 +741,9 @@ python etl/etl_todas_metricas_xm.py --verbose
 © 2026 Ministerio de Minas y Energía - República de Colombia  
 Dirección de Energía Eléctrica
 
-**Elaboró:** Melissa Cardona Navarro
+**Elaboró:** Melissa Cardona Navarro · Dirección de Energía
 
 ---
 
-*Documentación actualizada: 30 de octubre de 2026*  
-*Versión: 5.0*
+*Documentación actualizada: 29 de noviembre de 2026*  
+*Versión: 5.1*

@@ -9,7 +9,7 @@ Build + PM2 restart = **una sola operación**. Nunca separar.
 
 ```bash
 # ✅ ÚNICO camino
-cd /home/admonctrlxm/portal-direccion-mme
+cd ~/portal-direccion-mme
 ./scripts/deploy.sh
 
 # ❌ PROHIBIDO — pantalla blanca masiva

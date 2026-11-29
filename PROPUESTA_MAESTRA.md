@@ -57,9 +57,9 @@ El **Portal de Direccion MME** es un ecosistema de software que soporta las oper
 
 | Ruta | Tipo | Tamanio | Notas |
 |---|---|---|---|
-| /home/admonctrlxm/server/ | Directorio proyecto | 8.2 GB | Monolito Python |
-| /home/admonctrlxm/portal-direccion-mme/ | Directorio proyecto | 4.7 GB | Frontend Next.js |
-| /home/admonctrlxm/server_backup_*.tar.gz | Backup | 4.2 GB | No tocar |
+| ~/server/ | Directorio proyecto | 8.2 GB | Monolito Python |
+| ~/portal-direccion-mme/ | Directorio proyecto | 4.7 GB | Frontend Next.js |
+| ~/server_backup_*.tar.gz | Backup | 4.2 GB | No tocar |
 | /var/www/html/ | Nginx default | 8 KB | Vacio (solo index default) |
 
 #### Server — Inventario de codigo
@@ -500,9 +500,9 @@ energia · fenoge · pagos · presupuesto · subsidios · supervision · validac
 | `))` | `server/` | Eliminar |
 | `page.tsx.bak.1776903593` | `portal/src/app/(dashboards)/subsidios/` | Eliminar |
 
-#### Riesgo de seguridad detectado
+#### Higiene de credenciales
 
-**Token GitHub expuesto en remote URL:** Ambos repos (`server/` y `portal-direccion-mme/`) tienen el token `ghp_...` embebido en la URL de `origin`. Esto es un riesgo CRITICO. El token debe rotarse inmediatamente y la URL debe cambiarse a HTTPS sin credenciales (usar SSH o credential helper).
+Los remotos de ambos repositorios usan SSH y no contienen credenciales embebidas (verificado 2026-11-29). Las credenciales de despliegue se gestionan fuera del repositorio.
 
 #### Celery Tasks (`tasks/`)
 
@@ -785,7 +785,7 @@ server/
 - [ ] `systemctl status` muestra whatsapp-bot.service usando venv principal (no anidado) — **PAUSED**
 - [ ] `find whatsapp_bot/venv -maxdepth 0` ya no existe o esta vacio — **PAUSED**
 - [x] `scripts/completar_tablas_incompletas.py` tiene 1 funcion generica (_completar_tabla_metricas) + 3 wrappers
-- [x] `energia_app/` ya no esta en `/home/admonctrlxm/server/` (movido a repo independiente)
+- [x] `energia_app/` ya no esta en `~/server/` (movido a repo independiente)
 - [x] No hay referencias a servicios deprecated en imports activos (verificado: estan vivos, no se eliminaron)
 
 **Entregable:** Repositorio mas limpio, venv unificado, ETLs consolidados, app movil extraida.
@@ -883,7 +883,7 @@ server/
 
 ### Variables de entorno obligatorias
 
-**Server (`/home/admonctrlxm/server/.env`):**
+**Server (`~/server/.env`):**
 ```bash
 USE_POSTGRES=True
 POSTGRES_HOST=localhost
@@ -902,7 +902,7 @@ DASH_PORT=8050
 API_KEY=<en .env.vault>
 ```
 
-**Portal (`/home/admonctrlxm/portal-direccion-mme/.env`):**
+**Portal (`~/portal-direccion-mme/.env`):**
 ```bash
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
@@ -921,16 +921,16 @@ sudo systemctl start postgresql
 redis-server --daemonize yes
 
 # 3. Backend FastAPI
-cd /home/admonctrlxm/server
+cd ~/server
 python3 api/main.py
 # O con uvicorn: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
 
 # 4. Dashboard Dash (en otra terminal)
-cd /home/admonctrlxm/server
+cd ~/server
 python3 app.py
 
 # 5. Frontend Next.js (en otra terminal)
-cd /home/admonctrlxm/portal-direccion-mme
+cd ~/portal-direccion-mme
 npm run dev
 ```
 
@@ -946,7 +946,7 @@ curl -s http://localhost:3000/ | head -c 50                   # Portal
 
 ```bash
 # Backend: un servicio especifico
-cd /home/admonctrlxm/server
+cd ~/server
 pytest tests/unit/services/test_generation_service.py -v
 
 # Backend: con coverage
@@ -1031,7 +1031,7 @@ npx tsc --noEmit
 - BD: PostgreSQL 16 (~15 GB, 64M filas)
 - Cache: Redis 7.x
 - Secrets: .env, .env.vault, .vault_key (NUNCA commitear)
-- Backup: server_backup_*.tar.gz en /home/admonctrlxm/
+- Backup: server_backup_*.tar.gz en ~/
 
 **Reglas de oro:**
 1. NUNCA modificar .service sin hacer systemctl daemon-reload.
@@ -1323,10 +1323,10 @@ NASA/IDEAM -^      |                 |                   |              +-> Bot 
 **Estado:** Aceptado (diferido) | Fecha: 2026-05-01
 
 **Contexto:** El bot de WhatsApp tiene su propio venv en `whatsapp_bot/venv/`. Esta ruta esta hardcodeada en 6 lugares:
-- `whatsapp_bot/whatsapp-bot.service`: `ExecStart=/home/admonctrlxm/server/whatsapp_bot/venv/bin/uvicorn ...`
-- `whatsapp_bot/telegram-polling.service`: `ExecStart=/home/admonctrlxm/server/whatsapp_bot/venv/bin/python ...`
+- `whatsapp_bot/whatsapp-bot.service`: `ExecStart=~/server/whatsapp_bot/venv/bin/uvicorn ...`
+- `whatsapp_bot/telegram-polling.service`: `ExecStart=~/server/whatsapp_bot/venv/bin/python ...`
 - `scripts/actualizar_predicciones.sh`: `VENV_PYTHON="$SCRIPT_DIR/whatsapp_bot/venv/bin/python"`
-- `scripts/restart_all_services.sh`: `nohup /home/admonctrlxm/server/whatsapp_bot/venv/bin/python ...`
+- `scripts/restart_all_services.sh`: `nohup ~/server/whatsapp_bot/venv/bin/python ...`
 - `scripts/validate_stability_phase2.py`: Verifica que el venv fue eliminado (fase futura)
 - `docs/FASE7_AUDITORIA_PREDICCIONES.md`: Referencia al venv
 

@@ -15,7 +15,7 @@
                                 │ HTTPS :3000
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  PORTAL Next.js 15  (/home/admonctrlxm/portal-direccion-mme)            │
+│  PORTAL Next.js 15  (~/portal-direccion-mme)            │
 │  PM2: portal-mme · colombia-solar                                       │
 │  BFF: src/app/api/*/route.ts (20 endpoints)                             │
 │  UI:  HomeSlider + dashboards + slides Nivo                             │
@@ -24,7 +24,7 @@
                 ▼                              ▼
 ┌───────────────────────────┐    ┌────────────────────────────────────────┐
 │  FastAPI Backend          │    │  PostgreSQL portal_energetico          │
-│  /home/admonctrlxm/server │    │  9 esquemas activos                    │
+│  ~/server │    │  9 esquemas activos                    │
 │  systemd: portal-api.service │    │  subsidios, comunidades, fenoge, etc.  │
 │  26 routes en api/v1/     │    └────────────────────────────────────────┘
 └───────────────┬───────────┘
@@ -112,7 +112,7 @@
 
 ---
 
-## 3. Backend FastAPI (`/home/admonctrlxm/server/`)
+## 3. Backend FastAPI (`~/server/`)
 
 ### API Routes (`api/v1/routes/`)
 
@@ -271,7 +271,7 @@ python3 ~/search_docs.py "endpoint orchestrator chatbot"
 
 # Reportes detallados
 cat graphify-out/GRAPH_REPORT.md                          # portal
-cat /home/admonctrlxm/server/graphify-out/GRAPH_REPORT.md  # backend
+cat ~/server/graphify-out/GRAPH_REPORT.md  # backend
 ```
 
 ---
@@ -306,15 +306,15 @@ cat /home/admonctrlxm/server/graphify-out/GRAPH_REPORT.md  # backend
 
 ```bash
 # Re-indexar grafo portal (AST, sin LLM)
-cd /home/admonctrlxm/portal-direccion-mme && graphify update .
+cd ~/portal-direccion-mme && graphify update .
 
 # Re-indexar grafo backend
-cd /home/admonctrlxm/server && graphify update .
+cd ~/server && graphify update .
 
 # Fusionar ambos
-cd /home/admonctrlxm/portal-direccion-mme
+cd ~/portal-direccion-mme
 graphify merge-graphs graphify-out/graph.json \
-  /home/admonctrlxm/server/graphify-out/graph.json \
+  ~/server/graphify-out/graph.json \
   --out graphify-out/merged-full-graph.json
 
 # Re-indexar docs TF-IDF

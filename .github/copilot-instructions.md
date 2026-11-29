@@ -244,9 +244,9 @@ curl -s -o /dev/null -w "home: %{http_code}\n" https://portaldireccionenergia.mi
 
 | Proyecto | Ruta | Stack |
 |---|---|---|
-| **Frontend** (este) | `/home/admonctrlxm/portal-direccion-mme/` | Next.js 15 + React 19 |
-| **Backend** | `/home/admonctrlxm/server/` | Python 3.11 + FastAPI + Dash |
-| **WhatsApp Bot** | `/home/admonctrlxm/server/whatsapp_bot/` | FastAPI (puerto 8001) |
+| **Frontend** (este) | `~/portal-direccion-mme/` | Next.js 15 + React 19 |
+| **Backend** | `~/server/` | Python 3.11 + FastAPI + Dash |
+| **WhatsApp Bot** | `~/server/whatsapp_bot/` | FastAPI (puerto 8001) |
 
 ---
 
