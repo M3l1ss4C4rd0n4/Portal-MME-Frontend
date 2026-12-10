@@ -45,7 +45,7 @@ describe('guardadoMasAntiguo', () => {
 describe('textoAvisoSinConexion', () => {
   test('sin conexión siempre avisa, con o sin fecha', () => {
     expect(textoAvisoSinConexion(false, null)).toBe('Sin conexión · datos guardados en este teléfono');
-    expect(textoAvisoSinConexion(false, '2026-12-10T19:05:00Z')).toMatch(/^Sin conexión · datos del 10 dic/);
+    expect(textoAvisoSinConexion(false, '2026-12-10T19:05:00Z')).toMatch(/^Sin conexión · datos del 10 de dic/);
   });
   test('con conexión solo avisa si llegaron datos guardados', () => {
     expect(textoAvisoSinConexion(true, null)).toBeNull();
