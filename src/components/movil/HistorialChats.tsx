@@ -6,7 +6,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { BookmarkIcon as BookmarkSolidIcon } from '@heroicons/react/24/solid';
 import { useHistorialChats } from '@/hooks/useHistorialChats';
-import { ordenarConversaciones, type ConversacionGuardada, type ProyectoChats } from '@/lib/historialChats';
+import { LARGO_MAX_TITULO, ordenarConversaciones, type ConversacionGuardada, type ProyectoChats } from '@/lib/historialChats';
 
 const BOTON_ACCION =
   'flex min-h-11 flex-1 items-center justify-center rounded-lg border border-theme-card px-2 text-xs text-theme-secondary active:bg-theme-hover';
@@ -26,7 +26,7 @@ function CampoNombre({ inicial, etiqueta, alEnviar, alCancelar }: {
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         aria-label={etiqueta}
-        maxLength={60}
+        maxLength={LARGO_MAX_TITULO}
         className="min-h-11 min-w-0 flex-1 rounded-lg border border-theme-card bg-theme-primary px-3 text-base text-theme-primary focus:border-amber-500/60 focus:outline-none"
       />
       <button type="submit" className="min-h-11 rounded-lg bg-amber-500 px-3 text-xs font-semibold text-black">Guardar</button>

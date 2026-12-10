@@ -25,7 +25,7 @@ function aplanar(items: readonly NavItem[]): Destino[] {
   const destinos: Destino[] = [];
   const recorrer = (nodos: readonly { label: string; href: string; children?: readonly { label: string; href: string }[] }[]) => {
     for (const nodo of nodos) {
-      if (nodo.href.startsWith('/')) destinos.push({ href: nodo.href, label: nodo.label });
+      if (nodo.href.startsWith('/')) destinos.push({ href: nodo.href, label: etiquetaMovil(nodo.label) });
       if (nodo.children) recorrer(nodo.children);
     }
   };
@@ -37,6 +37,16 @@ function aplanar(items: readonly NavItem[]): Destino[] {
  * Título de la barra superior móvil: la etiqueta del destino del menú que
  * mejor coincide con la ruta (el de href más largo); si no hay, el nombre del portal.
  */
+/**
+ * Etiqueta para las pantallas móviles. El menú de escritorio conserva los
+ * nombres internos de los tableros de Comunidades Energéticas («CE_…»); en el
+ * teléfono el prefijo sobra porque ya están dentro de esa sección.
+ */
+export function etiquetaMovil(label: string): string {
+  if (label === 'CE_Implementadas') return 'Comunidades implementadas';
+  return label.replace(/^CE_/, '');
+}
+
 export function tituloDeRuta(pathname: string, items: readonly NavItem[] = visibleNavItems): string {
   if (normalizarRuta(pathname) === '/') return 'Inicio';
   // En empate de href (el padre y su primer hijo comparten ruta) gana el hijo,
@@ -68,7 +78,7 @@ export interface SeccionInicio {
  * propios (Inicio, Asistente IA) no se incluyen: tienen su propio acceso.
  */
 export function seccionesInicio(items: readonly NavItem[] = visibleNavItems): SeccionInicio[] {
-  const aTarjeta = (label: string, href: string): TarjetaInicio => ({ label, href, externo: href.startsWith('http') });
+  const aTarjeta = (label: string, href: string): TarjetaInicio => ({ label: etiquetaMovil(label), href, externo: href.startsWith('http') });
   return items
     .filter((item) => item.children?.length)
     .map((item) => ({

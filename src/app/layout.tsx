@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Ministerio de Minas y Energía' }],
   robots: { index: false, follow: false },
-  appleWebApp: { capable: true, title: 'Energía MME', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'EnergIA', statusBarStyle: 'default' },
   icons: {
     // Favicon SVG único con media queries internas (cambia blanco/negro según tema)
     icon: '/favicon.svg',

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { esRutaActiva, normalizarRuta, seccionesInicio, tituloDeRuta } from '../navegacionMovil';
+import { esRutaActiva, etiquetaMovil, normalizarRuta, seccionesInicio, tituloDeRuta } from '../navegacionMovil';
 import type { NavItem } from '../navegacionPortal';
 
 const MENU: NavItem[] = [
@@ -90,5 +90,20 @@ describe('seccionesInicio', () => {
   test('marca como externos solo los enlaces absolutos', () => {
     const [seccion] = seccionesInicio(MENU_CON_SUBGRUPO);
     expect(seccion.tarjetas.map((t) => t.externo)).toEqual([false, false, false, true]);
+  });
+});
+
+describe('etiquetaMovil', () => {
+  test('quita el prefijo interno CE_ de los tableros de Comunidades Energéticas', () => {
+    expect(etiquetaMovil('CE_Contratos OR')).toBe('Contratos OR');
+    expect(etiquetaMovil('CE_Fenoge 1.0, 1.1')).toBe('Fenoge 1.0, 1.1');
+  });
+
+  test('da un nombre completo a CE_Implementadas, que solo no se entiende', () => {
+    expect(etiquetaMovil('CE_Implementadas')).toBe('Comunidades implementadas');
+  });
+
+  test('deja igual las etiquetas sin prefijo', () => {
+    expect(etiquetaMovil('Gestión del sector')).toBe('Gestión del sector');
   });
 });

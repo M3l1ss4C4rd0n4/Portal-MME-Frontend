@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import { Copy, Check, RotateCcw, ThumbsUp, ThumbsDown } from "lucide-react";
-import { nombreHumanoTool, type AsistenteMensaje } from "@/hooks/useAsistenteChat";
+import { etiquetaFuente, nombreHumanoTool, type AsistenteMensaje } from "@/hooks/useAsistenteChat";
 
 const RelationshipGraph = dynamic(
   () => import("@/app/(dashboards)/explorador-red/RelationshipGraph"),
@@ -92,7 +92,7 @@ export function Burbuja({
             )}
             {mensaje.toolsUsadas && mensaje.toolsUsadas.length > 0 && (
               <div className="mt-2 pt-2 border-t border-theme-card text-[10px] text-theme-muted">
-                Fuente: {mensaje.toolsUsadas.map((t) => nombreHumanoTool(t)).join(" · ")}
+                Fuente: {mensaje.toolsUsadas.map((t) => etiquetaFuente(nombreHumanoTool(t))).filter(Boolean).join(" · ")}
               </div>
             )}
             {mostrarFeedback && (

@@ -13,7 +13,7 @@ import HistorialChats from '@/components/movil/HistorialChats';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { useTheme } from '@/providers/ThemeProvider';
 import { visibleNavItems, type NavChild, type NavGrandchild } from '@/lib/navegacionPortal';
-import { EVENTO_NUEVO_CHAT, RUTA_ASISTENTE, esRutaActiva } from '@/lib/navegacionMovil';
+import { EVENTO_NUEVO_CHAT, RUTA_ASISTENTE, esRutaActiva, etiquetaMovil } from '@/lib/navegacionMovil';
 import { EVENTO_ABRIR_CHAT } from '@/lib/historialChats';
 
 type Icono = ComponentType<SVGProps<SVGSVGElement>>;
@@ -40,7 +40,7 @@ function Enlace({ rama, pathname, onNavegar, Icono }: { rama: Rama; pathname: st
   if (esExterno(rama.href)) {
     return (
       <a href={rama.href} target="_blank" rel="noopener noreferrer" onClick={onNavegar} className={clase}>
-        <span className="flex-1">{rama.label}</span>
+        <span className="flex-1">{etiquetaMovil(rama.label)}</span>
         <ArrowTopRightOnSquareIcon className="h-4 w-4 text-theme-muted" />
       </a>
     );
@@ -48,7 +48,7 @@ function Enlace({ rama, pathname, onNavegar, Icono }: { rama: Rama; pathname: st
   return (
     <Link href={rama.href} onClick={onNavegar} aria-current={activo ? 'page' : undefined} className={clase}>
       {Icono && <Icono className="h-5 w-5 text-gold" />}
-      {rama.label}
+      {etiquetaMovil(rama.label)}
     </Link>
   );
 }
@@ -67,7 +67,7 @@ function Grupo({ rama, pathname, onNavegar, nivel }: {
         className={`${CLASE_FILA} ${nivel === 0 ? 'font-medium text-theme-primary' : 'text-theme-secondary'} active:bg-theme-hover`}
       >
         {Icono && <Icono className="h-5 w-5 text-gold" />}
-        <span className="flex-1">{rama.label}</span>
+        <span className="flex-1">{etiquetaMovil(rama.label)}</span>
         <ChevronDownIcon className={`h-4 w-4 text-theme-muted transition-transform ${abierto ? 'rotate-180' : ''}`} />
       </button>
       {abierto && (

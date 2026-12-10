@@ -344,7 +344,7 @@ export default function SubsidiosPage() {
           { label: "Apropiación PPGN",          value: kpis.apropiacion },
           { label: "Déficit acumulado",          value: kpis.deficit_acumulado },
           { label: "Subsidios agregados",        value: kpis.subsidios },
-          { label: "Contribuciones agregados",   value: kpis.contribuciones },
+          { label: "Contribuciones agregadas",   value: kpis.contribuciones },
         ].map(({ label, value }, i) => (
           <div key={label}
             className={`p-3 text-center border-amber-700/30 ${

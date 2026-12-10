@@ -86,9 +86,28 @@ const NOMBRES_HUMANOS_TOOLS: Record<string, string> = {
   simulacion: "Simulando escenario",
 };
 
+const TEXTO_SIN_FUENTE = "Redactando respuesta…";
+
+export const MENSAJE_ASISTENTE_SIN_CONEXION =
+  "⚠️ Sin conexión a internet. El asistente necesita conexión para responder; los tableros sí se pueden consultar con los datos guardados en este teléfono.";
+
 export function nombreHumanoTool(tool: string | null): string {
   if (!tool) return "";
-  return NOMBRES_HUMANOS_TOOLS[tool] ?? "Redactando respuesta…";
+  return NOMBRES_HUMANOS_TOOLS[tool] ?? TEXTO_SIN_FUENTE;
+}
+
+/**
+ * Convierte el texto de progreso de una herramienta («Consultando datos del
+ * departamento») en el nombre de la fuente que se muestra bajo la respuesta
+ * («Datos del departamento»). Lo que no es una consulta de datos devuelve "".
+ */
+export function etiquetaFuente(textoProgreso: string): string {
+  if (!textoProgreso || textoProgreso === TEXTO_SIN_FUENTE) return "";
+  // Quita el gerundio inicial: «Consultando», «Buscando», «Calculando»…
+  const sinVerbo = textoProgreso.replace(/^\p{L}+(?:ando|endo)\s+/u, "");
+  if (!sinVerbo || sinVerbo === textoProgreso) return "";
+  const limpio = sinVerbo.replace(/…$/, "");
+  return limpio.charAt(0).toUpperCase() + limpio.slice(1);
 }
 
 /**
@@ -240,7 +259,9 @@ export function useAsistenteChat() {
             ...actual,
             content: actual.content
               ? `${actual.content}\n\n⚠️ Se perdió la conexión antes de terminar. Intenta de nuevo.`
-              : "⚠️ No se pudo generar la respuesta. Intenta de nuevo.",
+              : typeof navigator !== "undefined" && !navigator.onLine
+                ? MENSAJE_ASISTENTE_SIN_CONEXION
+                : "⚠️ No se pudo generar la respuesta. Intenta de nuevo.",
           };
           return copia;
         });

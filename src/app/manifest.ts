@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
     name: 'Portal Dirección de Energía – MinMinas',
-    short_name: 'Energía MME',
+    short_name: 'EnergIA',
     description:
       'Portal de la Dirección de Energía Eléctrica del Ministerio de Minas y Energía. Asistente de IA, supervisión, subsidios y comunidades energéticas.',
     lang: 'es-CO',
