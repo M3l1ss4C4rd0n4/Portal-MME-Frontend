@@ -56,7 +56,8 @@ export function SeccionInforme({ seccion, indice, soloCambios, oscuro }: Props) 
         <span className="rounded-lg bg-gold/15 px-2 py-1 text-sm font-bold text-gold tabular-nums">
           {String(indice).padStart(2, "0")}
         </span>
-        <div className="min-w-0 flex-1">
+        {/* Ancho mínimo: en el teléfono la fecha de corte baja a su propia línea en vez de apretar el título. */}
+        <div className="min-w-[12rem] flex-1">
           <h2 className="text-lg font-bold text-theme-primary">{seccion.titulo}</h2>
           {seccion.subtitulo && <p className="text-sm text-theme-secondary">{seccion.subtitulo}</p>}
         </div>
