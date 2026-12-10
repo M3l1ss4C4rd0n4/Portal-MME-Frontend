@@ -1,5 +1,6 @@
 'use client';
 
+import AvisoSinConexion from '@/components/AvisoSinConexion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Bars3BottomLeftIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
@@ -63,6 +64,7 @@ export default function BarraSuperiorMovil() {
             <span className="h-11 w-11" aria-hidden="true" />
           )}
         </div>
+        <AvisoSinConexion />
       </header>
       <DrawerNavegacion abierto={cajonAbierto} onCerrar={cerrar} />
     </>
