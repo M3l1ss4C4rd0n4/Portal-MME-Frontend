@@ -638,3 +638,37 @@ html.light svg text[style*="fill:#94A3B8"] { fill: var(--text-primary) !importan
 @media (max-width: 767px) {
   .app-content .grid > * { min-width: 0; }
 }
+
+/* ── Asistente IA: carrusel de preguntas sugeridas ─────────────────────────── */
+@keyframes carrusel-avance {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.carrusel-pista {
+  animation-name: carrusel-avance;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.carrusel-inversa { animation-direction: reverse; }
+/* La fila se detiene mientras se apunta o se toca, para poder elegir con calma. */
+.carrusel-pista:hover,
+.carrusel-pista:focus-within,
+.carrusel-pista:active { animation-play-state: paused; }
+/* Las preguntas entran y salen difuminadas por los bordes. */
+.carrusel-mascara {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.pregunta-dorada {
+  box-shadow: 0 2px 12px rgba(232, 168, 56, 0.18);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.pregunta-dorada:hover,
+.pregunta-dorada:focus-visible {
+  box-shadow: 0 4px 20px rgba(232, 168, 56, 0.42);
+}
+@media (prefers-reduced-motion: reduce) {
+  .carrusel-pista { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .carrusel-pista > [aria-hidden="true"] { display: none; }
+  .carrusel-mascara { -webkit-mask-image: none; mask-image: none; }
+}

@@ -8,7 +8,7 @@ const SIN_CACHE = {
   Pragma: "no-cache",
 } as const;
 
-type Formato = "html" | "pdf";
+type Formato = "html" | "pdf" | "json";
 
 /**
  * Proxy al backend del Informe Diario de Dirección de Energía.
@@ -19,7 +19,7 @@ type Formato = "html" | "pdf";
  */
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const pedido = request.nextUrl.searchParams.get("formato");
-  const formato: Formato = pedido === "pdf" ? "pdf" : "html";
+  const formato: Formato = pedido === "pdf" || pedido === "json" ? pedido : "html";
 
   try {
     const res = await backendGetPdf(`/v1/informe-direccion-energia?formato=${formato}`);
@@ -44,6 +44,19 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
           ...SIN_CACHE,
           "Content-Type": "application/pdf",
           "Content-Disposition": `inline; filename="Informe_Direccion_Energia_${fecha || "reciente"}.pdf"`,
+          "X-Informe-Fecha": fecha,
+          "X-Informe-Es-De-Hoy": esDeHoy,
+        },
+      });
+    }
+
+    if (formato === "json") {
+      // Datos del informe: el portal los dibuja como un tablero propio.
+      return new NextResponse(cuerpo, {
+        status: 200,
+        headers: {
+          ...SIN_CACHE,
+          "Content-Type": "application/json; charset=utf-8",
           "X-Informe-Fecha": fecha,
           "X-Informe-Es-De-Hoy": esDeHoy,
         },

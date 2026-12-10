@@ -71,9 +71,9 @@ export default function RootLayout({
             __html: `
               (function() {
                 function getTheme() {
-                  const stored = localStorage.getItem('theme');
-                  if (stored === 'dark' || stored === 'light') return stored;
-                  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                  // Misma clave y valor por defecto que providers/ThemeProvider (CLAVE_TEMA).
+                  try { return localStorage.getItem('mme-tema') === 'dark' ? 'dark' : 'light'; }
+                  catch (e) { return 'light'; }
                 }
                 document.documentElement.classList.add(getTheme());
               })();

@@ -2,93 +2,62 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 
-type Theme = 'dark' | 'light' | 'system';
+type Theme = 'dark' | 'light';
+
+/**
+ * Clave nueva desde dic-2026: el portal arranca en modo claro para todos, sin
+ * excepción. La preferencia guardada con la clave anterior ('theme', que podía
+ * ser 'dark' o 'system') se ignora a propósito. La misma clave y el mismo valor
+ * por defecto los usa el script anti-parpadeo de `app/layout.tsx`.
+ */
+export const CLAVE_TEMA = 'mme-tema';
+const TEMA_POR_DEFECTO: Theme = 'light';
 
 interface ThemeContextType {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  resolvedTheme: 'dark' | 'light';
+  resolvedTheme: Theme;
   toggleTheme: () => void;
   mounted: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+function temaGuardado(): Theme {
+  try {
+    return localStorage.getItem(CLAVE_TEMA) === 'dark' ? 'dark' : TEMA_POR_DEFECTO;
+  } catch {
+    return TEMA_POR_DEFECTO;
+  }
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
-  const [resolvedTheme, setResolvedTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setThemeState] = useState<Theme>(TEMA_POR_DEFECTO);
   const [mounted, setMounted] = useState(false);
 
-  // Initialize theme on mount
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
-    const stored = localStorage.getItem('theme') as Theme | null;
-    
-    if (stored) {
-      setThemeState(stored);
-    } else {
-      setThemeState('system');
-    }
+    setThemeState(temaGuardado());
   }, []);
 
-  // Update theme when it changes
   useEffect(() => {
     if (!mounted) return;
-
     const root = document.documentElement;
-    
-    let newResolvedTheme: 'dark' | 'light';
-    
-    if (theme === 'system') {
-      newResolvedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches 
-        ? 'dark' 
-        : 'light';
-    } else {
-      newResolvedTheme = theme;
-    }
-    
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setResolvedTheme(newResolvedTheme);
-    
     root.classList.remove('dark', 'light');
-    root.classList.add(newResolvedTheme);
-    
-    localStorage.setItem('theme', theme);
+    root.classList.add(theme);
+    try {
+      localStorage.setItem(CLAVE_TEMA, theme);
+    } catch {
+      /* almacenamiento bloqueado: el tema vale solo para esta visita */
+    }
   }, [theme, mounted]);
 
-  // Listen for system theme changes
-  useEffect(() => {
-    if (!mounted || theme !== 'system') return;
+  const setTheme = (nuevo: Theme) => setThemeState(nuevo);
+  const toggleTheme = () => setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    const handleChange = () => {
-      const newTheme = mediaQuery.matches ? 'dark' : 'light';
-      setResolvedTheme(newTheme);
-      document.documentElement.classList.remove('dark', 'light');
-      document.documentElement.classList.add(newTheme);
-    };
-
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, [theme, mounted]);
-
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-  };
-
-  const toggleTheme = () => {
-    setThemeState(prev => {
-      if (prev === 'dark') return 'light';
-      if (prev === 'light') return 'dark';
-      return resolvedTheme === 'dark' ? 'light' : 'dark';
-    });
-  };
-
-  // Always provide the context, even before mount
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme, toggleTheme, mounted }}>
+    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme: theme, toggleTheme, mounted }}>
       {children}
     </ThemeContext.Provider>
   );

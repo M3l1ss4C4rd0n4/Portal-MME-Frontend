@@ -1,5 +1,6 @@
 "use client";
 
+import { CarruselPreguntas } from "@/components/asistente/CarruselPreguntas";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
@@ -23,12 +24,30 @@ import {
 
 const ALTO_MAX_CAMPO_PX = 128;
 
+/**
+ * Preguntas del carrusel. Cada una se probó contra el asistente antes de
+ * incluirla: una sugerencia que no sabe responder es peor que ninguna.
+ */
 const PREGUNTAS_SUGERIDAS = [
   "¿Cuántas comunidades energéticas hay en el Chocó?",
   "¿Cuáles son los contratos OR con mayor riesgo de atraso?",
   "¿Qué se reportó en el seguimiento de Comunidades Energéticas?",
   "¿Cómo está la generación eléctrica del sistema hoy?",
-];
+  "¿Cuál es el nivel actual de los embalses?",
+  "¿Cómo está el precio de bolsa hoy?",
+  "¿Cómo está la demanda de energía del sistema?",
+  "¿Qué anomalías se han detectado en el sector?",
+  "¿Cuál es la proyección de los embalses para las próximas semanas?",
+  "¿Cuál es el déficit histórico de subsidios?",
+  "¿Cómo va la validación de cuentas de subsidios?",
+  "¿Cuál es la ejecución del presupuesto de la Dirección de Energía?",
+  "¿Cuántos contratos supervisados hay por estado?",
+  "¿Cómo va el avance de Colombia Solar?",
+  "¿Qué proyectos de Fenoge están en seguimiento?",
+  "¿Cuál es el costo unitario de la energía este mes?",
+  "¿Cuáles son las noticias recientes del sector energético?",
+  "¿Cuánta capacidad instalada tienen las comunidades energéticas?",
+] as const;
 
 export default function AsistentePage() {
   const { resolvedTheme } = useTheme();
@@ -148,17 +167,7 @@ export default function AsistentePage() {
                 Asistente IA de la Dirección de Energía. Consulte datos reales de comunidades
                 energéticas, contratos, subsidios y sector eléctrico.
               </p>
-              <div className="grid w-full max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {PREGUNTAS_SUGERIDAS.map((p) => (
-                  <button
-                    key={p}
-                    onClick={() => enviarTexto(p)}
-                    className="min-h-14 rounded-2xl border border-theme-card bg-theme-secondary px-4 py-3 text-left text-sm leading-snug text-theme-secondary transition-colors hover:border-amber-500/40 active:bg-theme-hover"
-                  >
-                    {p}
-                  </button>
-                ))}
-              </div>
+              <CarruselPreguntas preguntas={PREGUNTAS_SUGERIDAS} onElegir={enviarTexto} />
             </div>
           )}
 

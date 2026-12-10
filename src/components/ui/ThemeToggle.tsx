@@ -2,69 +2,44 @@
 
 import { useTheme } from '@/providers/ThemeProvider';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SunIcon, MoonIcon, ComputerDesktopIcon } from '@heroicons/react/24/outline';
+import { SunIcon, MoonIcon } from '@heroicons/react/24/outline';
+import { MoonIcon as MoonSolid } from '@heroicons/react/24/solid';
 
+/**
+ * Un solo botón con la luna: activa o desactiva el modo oscuro.
+ * El portal arranca en modo claro (ver ThemeProvider).
+ */
 export default function ThemeToggle() {
-  const { theme, setTheme, mounted } = useTheme();
-
-  // Prevent hydration mismatch - render placeholder until mounted
-  if (!mounted) {
-    return (
-      <div className="flex items-center gap-1 bg-white/5 backdrop-blur-sm rounded-full p-1 border border-white/10 opacity-50">
-        <div className="p-2 rounded-full">
-          <MoonIcon className="w-4 h-4 text-gray-400" />
-        </div>
-      </div>
-    );
-  }
+  const { resolvedTheme, toggleTheme, mounted } = useTheme();
+  const oscuro = mounted && resolvedTheme === 'dark';
 
   return (
-    <div className="flex items-center gap-1 bg-white/5 backdrop-blur-sm rounded-full p-1 border border-white/10">
-      {/* Dark mode button */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setTheme('dark')}
-        className={`relative p-2 rounded-full transition-all duration-300 ${
-          theme === 'dark'
-            ? 'bg-gold text-white shadow-lg shadow-gold/30'
-            : 'text-gray-400 hover:text-white hover:bg-white/10'
-        }`}
-        title="Modo oscuro"
+    <motion.button
+      type="button"
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.92 }}
+      onClick={toggleTheme}
+      disabled={!mounted}
+      role="switch"
+      aria-checked={oscuro}
+      aria-label="Modo oscuro"
+      title={oscuro ? 'Desactivar modo oscuro' : 'Activar modo oscuro'}
+      className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 ${
+        oscuro
+          ? 'border-gold bg-gold text-white shadow-lg shadow-gold/30'
+          : 'border-theme-primary bg-theme-secondary text-theme-muted hover:border-gold hover:text-gold'
+      }`}
+    >
+      <motion.span
+        key={oscuro ? 'on' : 'off'}
+        initial={{ rotate: -40, opacity: 0 }}
+        animate={{ rotate: 0, opacity: 1 }}
+        transition={{ duration: 0.25 }}
+        className="inline-flex"
       >
-        <MoonIcon className="w-4 h-4" />
-      </motion.button>
-
-      {/* System/Auto button */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setTheme('system')}
-        className={`relative p-2 rounded-full transition-all duration-300 ${
-          theme === 'system'
-            ? 'bg-gold text-white shadow-lg shadow-gold/30'
-            : 'text-gray-400 hover:text-white hover:bg-white/10'
-        }`}
-        title="Automático (sistema)"
-      >
-        <ComputerDesktopIcon className="w-4 h-4" />
-      </motion.button>
-
-      {/* Light mode button */}
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setTheme('light')}
-        className={`relative p-2 rounded-full transition-all duration-300 ${
-          theme === 'light'
-            ? 'bg-gold text-white shadow-lg shadow-gold/30'
-            : 'text-gray-400 hover:text-white hover:bg-white/10'
-        }`}
-        title="Modo claro"
-      >
-        <SunIcon className="w-4 h-4" />
-      </motion.button>
-    </div>
+        {oscuro ? <MoonSolid className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
+      </motion.span>
+    </motion.button>
   );
 }
 
