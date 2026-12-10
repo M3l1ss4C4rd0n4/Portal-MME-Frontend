@@ -49,7 +49,7 @@ export default function InicioMovil() {
           <SparklesIcon className="h-7 w-7" />
         </span>
         <span>
-          <span className="block text-base font-semibold">Asistente IA</span>
+          <span className="block text-base font-semibold">EnergIA</span>
           <span className="block text-sm opacity-80">Pregunte por los datos del portal</span>
         </span>
       </Link>

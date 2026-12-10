@@ -121,7 +121,7 @@ export default function ChatbotWidget() {
               /* ── Hero de bienvenida — mismo diseño que la página /asistente, con
                  las secciones reales del portal en vez de preguntas genéricas ── */
               <div className="text-center py-8">
-                <h2 className="text-xl font-bold text-theme-primary mb-2">Asistente IA — MinMinas</h2>
+                <h2 className="text-xl font-bold text-theme-primary mb-2">EnergIA — MinMinas</h2>
                 <p className="text-xs text-theme-muted mb-7 px-2">
                   Pregunta lo que quieras sobre el ministerio — datos reales de comunidades
                   energéticas, contratos, subsidios, sector eléctrico y más.
@@ -282,8 +282,8 @@ export default function ChatbotWidget() {
               type="button"
               onClick={() => { setIsOpen(true); setToolsOpen(false); }}
               className="w-14 h-14 rounded-full flex items-center justify-center transition-colors hover:bg-black/10 active:bg-black/20"
-              aria-label="Abrir asistente IA"
-              title="Asistente IA"
+              aria-label="Abrir EnergIA"
+              title="EnergIA"
             >
               <SparklesIcon className="w-6 h-6 text-[#2A2826] pointer-events-none" />
             </button>

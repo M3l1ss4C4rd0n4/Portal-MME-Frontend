@@ -155,16 +155,17 @@ export default function AsistentePage() {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto py-6 space-y-4">
+      <div ref={scrollRef} className="flex flex-1 flex-col overflow-y-auto px-4 sm:px-6 lg:px-8">
+        {/* Sin mensajes, la bienvenida queda centrada en el alto disponible (my-auto). */}
+        <div className={`mx-auto w-full max-w-3xl shrink-0 space-y-4 py-6 ${mensajes.length === 0 ? "my-auto" : ""}`}>
           {mensajes.length === 0 && (
-            <div className="flex flex-col items-center px-1 pb-4 pt-8 text-center md:py-16">
+            <div className="flex flex-col items-center px-1 py-4 text-center md:py-10">
               <div className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[var(--color-gold)] to-[var(--color-gold-light)] shadow-lg">
                 <SparklesIcon className="h-7 w-7 text-[#2A2826]" />
               </div>
               <h1 className="mb-2 text-2xl font-semibold text-theme-primary">¿En qué puedo ayudarle?</h1>
               <p className="mb-8 max-w-sm text-sm leading-relaxed text-theme-muted">
-                Asistente IA de la Dirección de Energía. Consulte datos reales de comunidades
+                EnergIA, el asistente de la Dirección de Energía. Consulte datos reales de comunidades
                 energéticas, contratos, subsidios y sector eléctrico.
               </p>
               <CarruselPreguntas preguntas={PREGUNTAS_SUGERIDAS} onElegir={enviarTexto} />

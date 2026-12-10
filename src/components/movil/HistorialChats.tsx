@@ -197,7 +197,7 @@ export default function HistorialChats({ activa, alAbrirChat }: { activa: boolea
         className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] transition-colors ${
           activa ? 'bg-theme-hover font-semibold text-gold' : 'text-theme-secondary active:bg-theme-hover'}`}>
         <SparklesIcon className="h-5 w-5 text-gold" />
-        <span className="flex-1">Historial Asistente IA</span>
+        <span className="flex-1">Historial EnergIA</span>
         <ChevronDownIcon className={`h-4 w-4 text-theme-muted transition-transform ${abierto ? 'rotate-180' : ''}`} />
       </button>
 

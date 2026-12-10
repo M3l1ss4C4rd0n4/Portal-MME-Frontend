@@ -78,7 +78,7 @@ export const navItems: NavItem[] = [
       { label: 'Capacidad', href: '/hidrocarburos/capacidad' },
     ],
   },
-  { label: 'Asistente IA', href: '/asistente', highlight: true },
+  { label: 'EnergIA', href: '/asistente', highlight: true },
 ];
 
 // Lo que realmente se pinta: igual a navItems salvo las secciones apagadas por

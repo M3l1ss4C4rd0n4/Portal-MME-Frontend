@@ -681,7 +681,7 @@ html.light svg text[style*="fill:#94A3B8"] { fill: var(--text-primary) !importan
       #E8A838 320deg,
       rgba(232, 168, 56, 0.35) 360deg
     ) border-box;
-  box-shadow: 0 0 14px 1px rgba(232, 168, 56, 0.32);
+  box-shadow: 0 1px 8px rgba(232, 168, 56, 0.18);
   animation: brillo-recorre 7s linear infinite;
   transition: box-shadow 0.4s ease, color 0.25s ease;
 }
@@ -689,9 +689,34 @@ html.light svg text[style*="fill:#94A3B8"] { fill: var(--text-primary) !importan
 .pregunta-dorada:focus-visible {
   box-shadow: 0 0 22px 3px rgba(232, 168, 56, 0.5);
 }
+/* Nube dorada radial que envuelve el carrusel; respira despacio. */
+@keyframes nube-respira {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.nube-dorada {
+  background: radial-gradient(
+    ellipse 55% 50% at 50% 50%,
+    rgba(232, 168, 56, 0.42) 0%,
+    rgba(232, 168, 56, 0.22) 40%,
+    rgba(232, 168, 56, 0.08) 65%,
+    transparent 80%
+  );
+  filter: blur(18px);
+  animation: nube-respira 9s ease-in-out infinite;
+}
+.dark .nube-dorada {
+  background: radial-gradient(
+    ellipse 55% 50% at 50% 50%,
+    rgba(232, 168, 56, 0.34) 0%,
+    rgba(232, 168, 56, 0.16) 40%,
+    rgba(232, 168, 56, 0.05) 65%,
+    transparent 80%
+  );
+}
 @media (prefers-reduced-motion: reduce) {
   .carrusel-pista { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .carrusel-pista > [aria-hidden="true"] { display: none; }
   .carrusel-mascara { -webkit-mask-image: none; mask-image: none; }
-  .pregunta-dorada { animation: none; }
+  .pregunta-dorada, .nube-dorada { animation: none; }
 }

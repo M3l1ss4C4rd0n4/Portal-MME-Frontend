@@ -74,7 +74,9 @@ export function CarruselPreguntas({ preguntas, onElegir }: Props) {
 
   const mitad = Math.ceil(orden.length / 2);
   return (
-    <div className="w-full max-w-3xl" aria-label="Preguntas sugeridas">
+    <div className="relative isolate w-full max-w-3xl" aria-label="Preguntas sugeridas">
+      {/* Nube dorada radial detrás de las preguntas: más intensa al centro y difuminada hacia los bordes. */}
+      <div aria-hidden className="nube-dorada pointer-events-none absolute -inset-x-6 -inset-y-16 -z-10" />
       <Fila preguntas={orden.slice(0, mitad)} inversa={false} onElegir={onElegir} />
       <Fila preguntas={orden.slice(mitad)} inversa onElegir={onElegir} />
     </div>
