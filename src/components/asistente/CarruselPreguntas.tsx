@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-/** Segundos que tarda en pasar cada pregunta; fija la velocidad sin importar cuántas haya. */
-const SEGUNDOS_POR_PREGUNTA = 4.5;
+/** Segundos que tarda en pasar cada pregunta; fija la velocidad sin importar cuántas haya.
+ *  14 s da un avance lento (unos 25 px por segundo en el teléfono) que se puede leer sin perseguirlo. */
+const SEGUNDOS_POR_PREGUNTA = 14;
+/** Desfase del brillo entre preguntas vecinas, para que no destellen todas a la vez. */
+const DESFASE_BRILLO_S = 1.3;
 
 function barajar<T>(lista: readonly T[]): T[] {
   const copia = [...lista];
@@ -27,20 +30,21 @@ interface FilaProps {
 function Fila({ preguntas, inversa, onElegir }: FilaProps) {
   const duracion = `${Math.max(20, preguntas.length * SEGUNDOS_POR_PREGUNTA)}s`;
   return (
-    <div className="carrusel-mascara overflow-hidden py-2">
+    <div className="carrusel-mascara overflow-hidden px-1 py-3">
       <div
         className={`carrusel-pista flex w-max gap-3 ${inversa ? "carrusel-inversa" : ""}`}
         style={{ animationDuration: duracion }}
       >
         {[0, 1].map((copia) =>
-          preguntas.map((p) => (
+          preguntas.map((p, i) => (
             <button
               key={`${copia}-${p}`}
               type="button"
               onClick={() => onElegir(p)}
               aria-hidden={copia === 1}
               tabIndex={copia === 1 ? -1 : 0}
-              className="pregunta-dorada shrink-0 whitespace-nowrap rounded-full border border-[var(--color-gold)]/40 bg-theme-secondary px-4 py-2.5 text-sm text-theme-secondary transition-colors hover:border-[var(--color-gold)] hover:text-theme-primary"
+              style={{ animationDelay: `-${i * DESFASE_BRILLO_S}s` }}
+              className="pregunta-dorada shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-sm text-theme-secondary hover:text-theme-primary"
             >
               {p}
             </button>

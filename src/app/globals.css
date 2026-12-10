@@ -659,16 +659,39 @@ html.light svg text[style*="fill:#94A3B8"] { fill: var(--text-primary) !importan
   -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
+/* Cada pregunta: halo dorado parejo alrededor y un brillo que recorre el borde.
+   El borde es un degradado cónico cuyo ángulo gira; el relleno tapa el centro. */
+@property --giro-brillo {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes brillo-recorre {
+  to { --giro-brillo: 360deg; }
+}
 .pregunta-dorada {
-  box-shadow: 0 2px 12px rgba(232, 168, 56, 0.18);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
+    conic-gradient(
+      from var(--giro-brillo),
+      rgba(232, 168, 56, 0.35) 0deg,
+      rgba(232, 168, 56, 0.35) 230deg,
+      #F7D58A 290deg,
+      #E8A838 320deg,
+      rgba(232, 168, 56, 0.35) 360deg
+    ) border-box;
+  box-shadow: 0 0 14px 1px rgba(232, 168, 56, 0.32);
+  animation: brillo-recorre 7s linear infinite;
+  transition: box-shadow 0.4s ease, color 0.25s ease;
 }
 .pregunta-dorada:hover,
 .pregunta-dorada:focus-visible {
-  box-shadow: 0 4px 20px rgba(232, 168, 56, 0.42);
+  box-shadow: 0 0 22px 3px rgba(232, 168, 56, 0.5);
 }
 @media (prefers-reduced-motion: reduce) {
   .carrusel-pista { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .carrusel-pista > [aria-hidden="true"] { display: none; }
   .carrusel-mascara { -webkit-mask-image: none; mask-image: none; }
+  .pregunta-dorada { animation: none; }
 }
