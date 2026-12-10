@@ -17,10 +17,15 @@ export default function AvisoSinConexion({ className = '' }: AvisoSinConexionPro
   const pathname = usePathname();
   const [enLinea, setEnLinea] = useState(true);
   const [guardadoEn, setGuardadoEn] = useState<string | null>(null);
+  // El navegador no siempre reporta la pérdida de red: el service worker sí la ve.
+  const [sinRed, setSinRed] = useState(false);
 
   useEffect(() => {
     setEnLinea(navigator.onLine);
-    const conectado = () => setEnLinea(true);
+    const conectado = () => {
+      setEnLinea(true);
+      setSinRed(false);
+    };
     const desconectado = () => setEnLinea(false);
     window.addEventListener('online', conectado);
     window.addEventListener('offline', desconectado);
@@ -31,19 +36,24 @@ export default function AvisoSinConexion({ className = '' }: AvisoSinConexionPro
   }, []);
 
   // Cada página nueva empieza sin advertencia hasta que llegue un dato guardado.
-  useEffect(() => setGuardadoEn(null), [pathname]);
+  useEffect(() => {
+    setGuardadoEn(null);
+    setSinRed(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;
     const alRecibir = (evento: MessageEvent) => {
       const dato: unknown = evento.data;
-      if (esMensajeDatosGuardados(dato)) setGuardadoEn((previo) => guardadoMasAntiguo(previo, dato.guardadoEn));
+      if (!esMensajeDatosGuardados(dato)) return;
+      setGuardadoEn((previo) => guardadoMasAntiguo(previo, dato.guardadoEn));
+      if (dato.motivo === 'sin-red') setSinRed(true);
     };
     navigator.serviceWorker.addEventListener('message', alRecibir);
     return () => navigator.serviceWorker.removeEventListener('message', alRecibir);
   }, []);
 
-  const texto = textoAvisoSinConexion(enLinea, guardadoEn);
+  const texto = textoAvisoSinConexion(enLinea && !sinRed, guardadoEn);
   if (!texto) return null;
   return (
     <div role="status" className={`bg-amber-500 px-3 py-1.5 text-center text-xs font-semibold text-black print:hidden ${className}`}>

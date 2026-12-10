@@ -16,7 +16,7 @@
  *     audio): siempre a la red, nunca se guardan.
  * Al cambiar VERSION se descartan las cachés anteriores.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE_ESTATICOS = `mme-estaticos-${VERSION}`;
 const CACHE_PAGINAS = `mme-paginas-${VERSION}`;
 const CACHE_DATOS = `mme-datos-${VERSION}`;
@@ -112,15 +112,16 @@ async function navegar(event) {
   }
 }
 
-async function avisarDatosGuardados(respuesta) {
+async function avisarDatosGuardados(respuesta, motivo) {
   const guardadoEn = respuesta.headers.get(CABECERA_GUARDADO);
   const clientes = await self.clients.matchAll({ type: 'window' });
-  clientes.forEach((cliente) => cliente.postMessage({ tipo: MENSAJE_DATOS_GUARDADOS, guardadoEn }));
+  clientes.forEach((cliente) => cliente.postMessage({ tipo: MENSAJE_DATOS_GUARDADOS, guardadoEn, motivo }));
 }
 
-async function respaldoDeDatos(event) {
+/** motivo: 'sin-red' (la petición no salió) o 'servidor' (el backend respondió 5xx). */
+async function respaldoDeDatos(event, motivo) {
   const guardado = await caches.match(event.request, { cacheName: CACHE_DATOS });
-  if (guardado) event.waitUntil(avisarDatosGuardados(guardado));
+  if (guardado) event.waitUntil(avisarDatosGuardados(guardado, motivo));
   return guardado;
 }
 
@@ -138,12 +139,12 @@ async function datosRedPrimero(event) {
   try {
     respuesta = await fetch(event.request);
   } catch (error) {
-    const guardado = await respaldoDeDatos(event);
+    const guardado = await respaldoDeDatos(event, 'sin-red');
     if (guardado) return guardado;
     throw error;
   }
   if (respuesta.status >= 500) {
-    const guardado = await respaldoDeDatos(event);
+    const guardado = await respaldoDeDatos(event, 'servidor');
     return guardado ?? respuesta;
   }
   const esJson = (respuesta.headers.get('content-type') || '').includes('application/json');

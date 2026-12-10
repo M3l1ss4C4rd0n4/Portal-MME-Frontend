@@ -259,7 +259,7 @@ export function useAsistenteChat() {
             ...actual,
             content: actual.content
               ? `${actual.content}\n\n⚠️ Se perdió la conexión antes de terminar. Intenta de nuevo.`
-              : typeof navigator !== "undefined" && !navigator.onLine
+              : err instanceof TypeError || (typeof navigator !== "undefined" && !navigator.onLine)
                 ? MENSAJE_ASISTENTE_SIN_CONEXION
                 : "⚠️ No se pudo generar la respuesta. Intenta de nuevo.",
           };

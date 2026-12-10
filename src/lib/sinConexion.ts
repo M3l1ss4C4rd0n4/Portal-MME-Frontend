@@ -12,9 +12,12 @@ export const CLAVE_ULTIMA_PRECARGA = 'mme-precarga-ultima';
 /** Cada cuánto se vuelven a descargar todos los tableros con la app abierta. */
 export const HORAS_ENTRE_PRECARGAS = 12;
 
+export type MotivoRespaldo = 'sin-red' | 'servidor';
+
 export interface MensajeDatosGuardados {
   tipo: typeof MENSAJE_DATOS_GUARDADOS;
   guardadoEn: string | null;
+  motivo?: MotivoRespaldo;
 }
 
 export function esMensajeDatosGuardados(dato: unknown): dato is MensajeDatosGuardados {
@@ -57,14 +60,10 @@ export function guardadoMasAntiguo(actual: string | null, nuevo: string | null):
 
 export function textoAvisoSinConexion(enLinea: boolean, guardadoEn: string | null): string | null {
   const fecha = guardadoEn && !Number.isNaN(Date.parse(guardadoEn))
-    ? new Date(guardadoEn).toLocaleString('es-CO', {
-        day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit',
-      })
+    ? new Date(guardadoEn).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
     : null;
   if (!enLinea) {
-    return fecha
-      ? `Sin conexión · datos guardados el ${fecha}`
-      : 'Sin conexión · se muestran los datos guardados en este teléfono';
+    return fecha ? `Sin conexión · datos del ${fecha}` : 'Sin conexión · datos guardados en este teléfono';
   }
-  return fecha ? `No se pudo actualizar · datos guardados el ${fecha}` : null;
+  return fecha ? `No se pudo actualizar · datos del ${fecha}` : null;
 }
