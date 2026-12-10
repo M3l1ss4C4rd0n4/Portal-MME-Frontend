@@ -6,14 +6,18 @@ import { esMensajeDatosGuardados, guardadoMasAntiguo, textoAvisoSinConexion } fr
 
 interface AvisoSinConexionProps {
   className?: string;
+  /** En la barra móvil: reserva su alto para que no tape el inicio de la página. */
+  reservarAlto?: boolean;
 }
+
+const CLASE_RESERVA = 'mme-aviso-sin-conexion';
 
 /**
  * Franja que advierte cuando no hay conexión o cuando la página muestra datos
  * guardados en el teléfono (con su fecha). El service worker avisa la fecha de
  * cada dato que entrega desde lo guardado.
  */
-export default function AvisoSinConexion({ className = '' }: AvisoSinConexionProps) {
+export default function AvisoSinConexion({ className = '', reservarAlto = false }: AvisoSinConexionProps) {
   const pathname = usePathname();
   const [enLinea, setEnLinea] = useState(true);
   const [guardadoEn, setGuardadoEn] = useState<string | null>(null);
@@ -54,9 +58,16 @@ export default function AvisoSinConexion({ className = '' }: AvisoSinConexionPro
   }, []);
 
   const texto = textoAvisoSinConexion(enLinea && !sinRed, guardadoEn);
+
+  useEffect(() => {
+    if (!reservarAlto) return;
+    document.documentElement.classList.toggle(CLASE_RESERVA, Boolean(texto));
+    return () => document.documentElement.classList.remove(CLASE_RESERVA);
+  }, [reservarAlto, texto]);
+
   if (!texto) return null;
   return (
-    <div role="status" className={`bg-amber-500 px-3 py-1.5 text-center text-xs font-semibold text-black print:hidden ${className}`}>
+    <div role="status" className={`h-7 truncate whitespace-nowrap bg-amber-500 px-3 text-center text-xs font-semibold leading-7 text-black print:hidden ${className}`}>
       {texto}
     </div>
   );

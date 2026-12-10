@@ -64,7 +64,7 @@ export default function BarraSuperiorMovil() {
             <span className="h-11 w-11" aria-hidden="true" />
           )}
         </div>
-        <AvisoSinConexion />
+        <AvisoSinConexion reservarAlto />
       </header>
       <DrawerNavegacion abierto={cajonAbierto} onCerrar={cerrar} />
     </>

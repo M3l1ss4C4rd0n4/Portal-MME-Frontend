@@ -129,6 +129,10 @@ body {
   :root {
     --topbar-h: calc(3.5rem + env(safe-area-inset-top));
   }
+  /* Con el aviso sin conexión visible, la barra superior crece 1,75 rem (h-7). */
+  html.mme-aviso-sin-conexion {
+    --topbar-h: calc(3.5rem + 1.75rem + env(safe-area-inset-top));
+  }
   .pt-28 { padding-top: calc(var(--topbar-h) + 1rem); }
   .pt-24, .pt-20 { padding-top: calc(var(--topbar-h) + 0.5rem); }
 }
