@@ -32,8 +32,12 @@ const nextConfig: NextConfig = {
         source: '/:path*',
         headers: [
           {
+            // SAMEORIGIN, igual que nginx: con DENY aquí y SAMEORIGIN allá el
+            // navegador recibía dos valores contradictorios y aplicaba DENY.
+            // Sigue bloqueando a cualquier otro origen; solo permite marcos del
+            // propio portal (los usa la precarga sin conexión de la app).
             key: 'X-Frame-Options',
-            value: 'DENY',
+            value: 'SAMEORIGIN',
           },
           {
             key: 'X-Content-Type-Options',
