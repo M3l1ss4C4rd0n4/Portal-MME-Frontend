@@ -728,7 +728,7 @@ python etl/etl_todas_metricas_xm.py --verbose
 
 - [Guía de Onboarding](./docs/GUIA_ONBOARDING.md) *(backend — este frontend no tiene copia propia; usar la del repo `server`)*
 - [Troubleshooting](./docs/GUIA_TROUBLESHOOTING.md) *(backend)*
-- [API Documentation](./docs/GUIA_USO_API.md) *(backend, reescrita 2026-09-30, 117 endpoints reales)*
+- [API Documentation](./docs/GUIA_USO_API.md) *(backend, reescrita 2026-09-30, endpoints reales)*
 
 > Los 4 enlaces que había aquí apuntaban a `./docs/...` de **este** repo, pero `docs/` en el
 > frontend solo tiene un `.json` de grafo — esos archivos viven en el repo `server`
