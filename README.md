@@ -13,7 +13,7 @@
 Ministerio de Minas y Energía - República de Colombia
 
 **Elaboró:** Melissa Cardona Navarro · Dirección de Energía  
-**Última actualización:** 29 de noviembre de 2026
+**Última actualización:** 12 de diciembre de 2026
 
 </div>
 
