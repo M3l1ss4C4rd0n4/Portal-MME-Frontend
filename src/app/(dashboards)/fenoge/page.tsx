@@ -9,7 +9,7 @@ import { useTheme } from "@/providers/ThemeProvider";
 import DashboardLayout from "@/components/DashboardLayout";
 import Card from "@/components/dashboard/Card";
 import BaseKpiChip, { type KpiChipProps } from "@/components/dashboard/KpiChip";
-import { getNivoTheme } from "@/lib/nivo-theme";
+import { getNivoThemeCE } from "@/lib/nivo-theme";
 import { useIsNarrow } from "@/hooks/useIsNarrow";
 import { useGeoFilter } from "@/context/GeoFilterContext";
 import { fetchDepartamentos } from "@/services/apiService";
@@ -127,7 +127,7 @@ const DEFAULT_SEG: SegData = { regiones: [], contratos: [], comunidades: [], dat
 export default function FenogePage() {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme !== "light";
-  const T = getNivoTheme(isDark);
+  const T = getNivoThemeCE(isDark);
   const isNarrow = useIsNarrow();
 
   const [mapa, setMapa]       = useState<FenogeMapa>(DEFAULT_MAPA);
@@ -496,11 +496,11 @@ export default function FenogePage() {
   // ─── Render ───────────────────────────────────────────────────────────────────
   return (
     <DashboardLayout title="Fenoge 1.0, 1.1"
-      downloadTablero="fenoge" subtitle={`Comunidades energéticas — Programa Fenoge${ultimaActualizacion ? "  ·  Última actualización: " + ultimaActualizacion : ""}`}
+      downloadTablero="fenoge" className="tema-ce" subtitle={`Comunidades energéticas — Programa Fenoge${ultimaActualizacion ? "  ·  Última actualización: " + ultimaActualizacion : ""}`}
       downloadParams={{ departamento: selectedDept || '', fase: selectedFase, region: segRegion, contrato: segContrato, comunidad: segComunidad }}>
 
       {/* ── Row 1: KPIs ── */}
-      <Card delay={0.05} className="mb-5">
+      <Card delay={0.05} className="tema-kpi mb-5">
         <div className="flex items-center justify-between mb-3">
           <span className="text-gold font-bold uppercase tracking-widest text-[11px]">INDICADORES GENERALES</span>
           <div className="flex items-center gap-2">
@@ -511,7 +511,7 @@ export default function FenogePage() {
               </span>
             )}
             {selectedFase !== "TODOS" && (
-              <span className="text-[10px] px-2.5 py-1 rounded-full border" style={{ background: FASE_COLORS[selectedFase]+"22", color: FASE_COLORS[selectedFase], borderColor: FASE_COLORS[selectedFase]+"55" }}>
+              <span className="text-[10px] px-2.5 py-1 rounded-full border" style={{ background: FASE_COLORS[selectedFase]+"22", color: isDark ? FASE_COLORS[selectedFase] : `var(--ce-fase-${selectedFase})`, borderColor: FASE_COLORS[selectedFase]+"55" }}>
                 {FASE_LABELS[selectedFase] ?? selectedFase}
               </span>
             )}
@@ -616,7 +616,7 @@ export default function FenogePage() {
               return (
                 <div key={fase} className="bg-dash-chip rounded-xl p-3">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[11px] font-semibold" style={{ color: c }}>{FASE_LABELS[fase] ?? fase}</span>
+                    <span className="text-[11px] font-semibold" style={{ color: isDark ? c : `var(--ce-fase-${fase})` }}>{FASE_LABELS[fase] ?? fase}</span>
                     <span className="text-[11px] font-bold text-theme-primary">{tot} <span className="text-theme-muted font-normal">CEs</span></span>
                   </div>
                   <div className="h-1.5 bg-theme-secondary rounded-full overflow-hidden mb-1.5">
@@ -662,7 +662,7 @@ export default function FenogePage() {
                 axisBottom={{ tickSize: 0, tickPadding: 5, ...(isNarrow ? { tickValues: 4 } : {}) }}
                 tooltip={({ id, value, indexValue }) => (
                   <div style={{ padding: "8px 12px", background: isDark ? "#1E293B" : "#FFFFFF", border: isDark ? "1px solid #334155" : "1px solid #CBD5E1", borderRadius: 8, color: isDark ? "#E2E8F0" : "#0F172A", fontSize: 12 }}>
-                    <strong>{indexValue}</strong> — {id}: <strong style={{ color: "#F59E0B" }}>{value}</strong>
+                    <strong>{indexValue}</strong> — {id}: <strong style={{ color: "var(--ce-serie-oro)" }}>{value}</strong>
                   </div>
                 )}
               />
@@ -708,7 +708,7 @@ export default function FenogePage() {
                 axisBottom={{ tickSize: 0, tickPadding: 5, format: (v) => `$${(Number(v) / 1e9).toFixed(0)}B`, ...(isNarrow ? { tickValues: 4 } : {}) }}
                 tooltip={({ value, indexValue }) => (
                   <div style={{ padding: "8px 12px", background: isDark ? "#1E293B" : "#FFFFFF", border: isDark ? "1px solid #334155" : "1px solid #CBD5E1", borderRadius: 8, color: isDark ? "#E2E8F0" : "#0F172A", fontSize: 12 }}>
-                    <strong>{indexValue}</strong>: <strong style={{ color: "#8B5CF6" }}>${Number(value).toLocaleString("es-CO")}</strong>
+                    <strong>{indexValue}</strong>: <strong style={{ color: "var(--ce-serie-violeta)" }}>${Number(value).toLocaleString("es-CO")}</strong>
                   </div>
                 )}
               />

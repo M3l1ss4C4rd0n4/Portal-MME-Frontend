@@ -11,6 +11,8 @@ interface DashboardLayoutProps {
   downloadParams?: Record<string, string>;
   downloadQueryString?: string;
   headerActions?: React.ReactNode;
+  /** Clase opcional para la raíz de la página (p. ej. «tema-ce» en Comunidades). */
+  className?: string;
 }
 
 export default function DashboardLayout({
@@ -21,6 +23,7 @@ export default function DashboardLayout({
   downloadParams,
   downloadQueryString,
   headerActions,
+  className = "",
 }: DashboardLayoutProps) {
   const [downloading, setDownloading] = useState(false);
 
@@ -67,7 +70,7 @@ export default function DashboardLayout({
   };
 
   return (
-    <div className="min-h-screen bg-theme-primary">
+    <div className={`min-h-screen bg-theme-primary ${className}`}>
       <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 py-8 pt-28">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

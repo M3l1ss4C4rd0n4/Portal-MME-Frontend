@@ -10,7 +10,7 @@ import TablaDetalle from "@/components/colombia-solar/TablaDetalle";
 import TablaORInicial from "@/components/colombia-solar/TablaORInicial";
 import { formatNumber, formatKWp } from "@/lib/format";
 import CurvaSChart, { type CurvaSData } from "@/components/colombia-solar/CurvaSChart";
-import { getNivoTheme, type NivoTheme } from "@/lib/nivo-theme";
+import { getNivoThemeCE, type NivoTheme } from "@/lib/nivo-theme";
 import { useTheme } from "@/providers/ThemeProvider";
 
 const ChartMensual = dynamic(() => import("@/components/colombia-solar/ChartMensual"), { ssr: false, loading: () => <ChartSkeleton /> });
@@ -94,7 +94,7 @@ export default function ColombiaSolarDashboard() {
   }, []);
 
   const { resolvedTheme } = useTheme();
-  const T = getNivoTheme(resolvedTheme === "dark");
+  const T = getNivoThemeCE(resolvedTheme === "dark");
 
   useEffect(() => {
     setKpiLoading(true);
@@ -185,6 +185,7 @@ export default function ColombiaSolarDashboard() {
       title="Comunidades Energéticas"
       subtitle="Seguimiento a la Implementación · Metas Cierre de Gobierno"
       downloadTablero="colombia-solar"
+      className="tema-ce"
       downloadParams={{
         programa: filters.programa.join(','),
         departamento: filters.departamento.join(','),
@@ -210,7 +211,7 @@ export default function ColombiaSolarDashboard() {
           ) : kpiError ? (
             <span style={{ fontSize: 11, color: "#EF4444" }}>Error</span>
           ) : (
-            <span style={{ fontSize: 11, color: "var(--color-gold)", fontWeight: 600 }}>
+            <span style={{ fontSize: 11, color: "var(--ce-kpi-gold)", fontWeight: 600 }}>
               {kpis?.ultima_actualizacion
                 ? new Date(kpis.ultima_actualizacion).toLocaleDateString("es-CO", {
                     day: "numeric",
@@ -226,56 +227,56 @@ export default function ColombiaSolarDashboard() {
 
         {/* KPI ROW */}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Card>
+          <Card className="tema-kpi">
             <div className="text-[10px] text-[#64748B] font-semibold uppercase tracking-[0.12em] mb-2">
               Usuarios Planeados
             </div>
             {kpiLoading ? (
               <div className="h-8 w-28 rounded-lg animate-pulse bg-white/5" />
             ) : (
-              <div style={{ fontSize: 24, fontWeight: 800, color: "var(--color-gold)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+              <div style={{ fontSize: 24, fontWeight: 800, color: "var(--ce-kpi-gold)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
                 {kpis ? formatNumber(Number(kpis.planeado_usuarios)) : "—"}
               </div>
             )}
             <div style={{ fontSize: 11, color: "#64748B", marginTop: 8 }}>Meta total del programa</div>
           </Card>
 
-          <Card>
+          <Card className="tema-kpi">
             <div className="text-[10px] text-[#64748B] font-semibold uppercase tracking-[0.12em] mb-2">
               Usuarios Ejecutados
             </div>
             {kpiLoading ? (
               <div className="h-8 w-28 rounded-lg animate-pulse bg-white/5" />
             ) : (
-              <div style={{ fontSize: 24, fontWeight: 800, color: "#34D399", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+              <div style={{ fontSize: 24, fontWeight: 800, color: "var(--ce-kpi-verde)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
                 {kpis ? formatNumber(Number(kpis.ejecutado_usuarios)) : "—"}
               </div>
             )}
             <div style={{ fontSize: 11, color: "#64748B", marginTop: 8 }}>Instalaciones completadas</div>
           </Card>
 
-          <Card>
+          <Card className="tema-kpi">
             <div className="text-[10px] text-[#64748B] font-semibold uppercase tracking-[0.12em] mb-2">
               kWp Planeado
             </div>
             {kpiLoading ? (
               <div className="h-8 w-28 rounded-lg animate-pulse bg-white/5" />
             ) : (
-              <div style={{ fontSize: 24, fontWeight: 800, color: "#FB923C", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+              <div style={{ fontSize: 24, fontWeight: 800, color: "var(--ce-kpi-naranja)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
                 {kpis ? formatKWp(Number(kpis.kwp_planeado)) : "—"}
               </div>
             )}
             <div style={{ fontSize: 11, color: "#64748B", marginTop: 8 }}>Potencia solar planificada</div>
           </Card>
 
-          <Card>
+          <Card className="tema-kpi">
             <div className="text-[10px] text-[#64748B] font-semibold uppercase tracking-[0.12em] mb-2">
               kWp Ejecutado
             </div>
             {kpiLoading ? (
               <div className="h-8 w-28 rounded-lg animate-pulse bg-white/5" />
             ) : (
-              <div style={{ fontSize: 24, fontWeight: 800, color: "#60A5FA", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+              <div style={{ fontSize: 24, fontWeight: 800, color: "var(--ce-kpi-azul)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
                 {kpis ? formatKWp(Number(kpis.kwp_ejecutado)) : "—"}
               </div>
             )}
@@ -318,13 +319,13 @@ export default function ColombiaSolarDashboard() {
             </div>
             <div style={{ display: "flex", justifyContent: "space-around", paddingTop: 10, marginTop: 4, borderTop: "1px solid var(--border-secondary)" }}>
               <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 20, fontWeight: 700, color: "var(--color-gold)", fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
+                <div style={{ fontSize: 20, fontWeight: 700, color: "var(--ce-kpi-gold)", fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
                   {kpis ? formatNumber(Number(kpis.planeado_usuarios)) : "—"}
                 </div>
                 <div className="text-[10px] text-[#64748B] mt-1.5 uppercase tracking-[0.08em]">Planeado</div>
               </div>
               <div style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 20, fontWeight: 700, color: "#34D399", fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
+                <div style={{ fontSize: 20, fontWeight: 700, color: "var(--ce-kpi-verde)", fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>
                   {kpis ? formatNumber(Number(kpis.ejecutado_usuarios)) : "—"}
                 </div>
                 <div className="text-[10px] text-[#64748B] mt-1.5 uppercase tracking-[0.08em]">Ejecutado</div>
@@ -407,13 +408,13 @@ export default function ColombiaSolarDashboard() {
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 <div style={{ background: "var(--bg-tertiary)", borderRadius: 12, padding: "8px 12px" }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--color-gold)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ce-kpi-gold)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
                     {curvaKpiFiltered.totalUsuarios.toLocaleString("es-CO")}
                   </div>
                   <div className="text-[10px] text-[#64748B] mt-1">Número de usuarios</div>
                 </div>
                 <div style={{ background: "var(--bg-tertiary)", borderRadius: 12, padding: "8px 12px" }}>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "#FB923C", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--ce-kpi-naranja)", lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>
                     {curvaKpiFiltered.totalPotencia.toLocaleString("es-CO")} mWp
                   </div>
                   <div className="text-[10px] text-[#64748B] mt-1">Potencia total instalada</div>

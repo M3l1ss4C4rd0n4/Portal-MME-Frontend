@@ -24,7 +24,7 @@ const ComunidadesMap = dynamic(() => import("./ComunidadesMap"), {
 });
 import type { CePunto } from "./ComunidadesMap";
 
-import { getNivoTheme } from "@/lib/nivo-theme";
+import { getNivoThemeCE } from "@/lib/nivo-theme";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
 function KpiChip(props: Omit<KpiChipProps, "padding" | "dynamicSize">) {
@@ -234,7 +234,7 @@ const DEFAULT: ComunidadesData = {
 export default function ComunidadesPage() {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme !== "light";
-  const T = getNivoTheme(isDark);
+  const T = getNivoThemeCE(isDark);
   const isNarrow = useIsNarrow();
   // Móvil: el texto de eje de 10 px sube a 11 px (criterio de legibilidad).
   const chartTheme = isNarrow
@@ -608,11 +608,11 @@ export default function ComunidadesPage() {
 
   return (
     <DashboardLayout title="Comunidades Energéticas"
-      downloadTablero="comunidades" subtitle={`Soluciones energéticas implementadas en zonas no interconectadas${ultimaActualizacion ? "  ·  Última actualización: " + ultimaActualizacion : ""}`}
+      downloadTablero="comunidades" className="tema-ce" subtitle={`Soluciones energéticas implementadas en zonas no interconectadas${ultimaActualizacion ? "  ·  Última actualización: " + ultimaActualizacion : ""}`}
       downloadParams={{ estado: selectedEstado || '', tipo: selectedTipoCE || '', fuente: selectedFuente || '', zona: selectedZona || '', etnia: selectedEtnia || '', ejecutor: selectedEjecutor || '', departamento: selectedDept || '' }}>
 
       {/* ── Row 1: KPIs ── */}
-      <Card delay={0.05} className="mb-5">
+      <Card delay={0.05} className="tema-kpi mb-5">
         <div className="flex items-center justify-between mb-3">
           <span className="text-gold font-bold uppercase tracking-widest text-[11px]">INDICADORES GENERALES</span>
           <div className="flex items-center gap-2 flex-wrap justify-end">
@@ -878,7 +878,7 @@ export default function ComunidadesPage() {
                 )]}
                 tooltip={({ value, indexValue }) => (
                   <div style={{ padding: "8px 12px", background: isDark ? "#1E293B" : "#FFFFFF", border: isDark ? "1px solid #334155" : "1px solid #CBD5E1", borderRadius: 8, color: isDark ? "#E2E8F0" : "#0F172A", fontSize: 12 }}>
-                    <strong>{indexValue}</strong>: <strong style={{ color: "#F59E0B" }}>{value} CEs</strong>
+                    <strong>{indexValue}</strong>: <strong style={{ color: "var(--ce-serie-oro)" }}>{value} CEs</strong>
                   </div>
                 )}
               />
@@ -923,7 +923,7 @@ export default function ComunidadesPage() {
                 )]}
                 tooltip={({ value, indexValue }) => (
                   <div style={{ padding: "8px 12px", background: isDark ? "#1E293B" : "#FFFFFF", border: isDark ? "1px solid #334155" : "1px solid #CBD5E1", borderRadius: 8, color: isDark ? "#E2E8F0" : "#0F172A", fontSize: 12 }}>
-                    <strong>{indexValue}</strong>: <strong style={{ color: "#06B6D4" }}>{value} CEs</strong>
+                    <strong>{indexValue}</strong>: <strong style={{ color: "var(--ce-serie-azul)" }}>{value} CEs</strong>
                   </div>
                 )}
               />
@@ -968,7 +968,7 @@ export default function ComunidadesPage() {
                 )]}
                 tooltip={({ value, indexValue }) => (
                   <div style={{ padding: "8px 12px", background: isDark ? "#1E293B" : "#FFFFFF", border: isDark ? "1px solid #334155" : "1px solid #CBD5E1", borderRadius: 8, color: isDark ? "#E2E8F0" : "#0F172A", fontSize: 12 }}>
-                    <strong>{indexValue}</strong>: <strong style={{ color: "#8B5CF6" }}>{value} CEs</strong>
+                    <strong>{indexValue}</strong>: <strong style={{ color: "var(--ce-serie-violeta)" }}>{value} CEs</strong>
                   </div>
                 )}
               />

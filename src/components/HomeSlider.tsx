@@ -1952,7 +1952,7 @@ function SlideComunidades({ d, depts }: { d: HomeSliderProps["cemData"]; depts?:
   }, [depts, d.implementadas]);
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-center bg-portal-gradient overflow-hidden">
+    <div className="relative w-full h-full flex flex-col items-center justify-center bg-portal-gradient overflow-hidden slide-ce">
       <TopAccent color="#3B82F6" />
       <div className="absolute inset-0 bg-gradient-to-br from-blue-900/15 via-transparent to-slate-900/10 pointer-events-none" />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[50%] h-[25%] bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -2003,7 +2003,7 @@ function SlideComunidades({ d, depts }: { d: HomeSliderProps["cemData"]; depts?:
                 margin={{ top: 4, right: 16, bottom: 20, left: 130 }}
                 valueScale={{ type: "linear" }}
                 indexScale={{ type: "band", round: true }}
-                colors={["#3B82F6", "#14B8A6"]}
+                colors={isDark ? ["#3B82F6", "#14B8A6"] : ["#2563EB", "#0D9488"]}
                 borderRadius={3}
                 padding={0.25}
                 enableLabel={false}
@@ -2024,7 +2024,7 @@ function SlideComunidades({ d, depts }: { d: HomeSliderProps["cemData"]; depts?:
             )}
           </div>
           <div className="flex justify-center gap-4 mt-1">
-            {[{ label: "N° CEs", c: "#3B82F6" }, { label: "kWp instalados ÷10", c: "#14B8A6" }].map(({ label, c }) => (
+            {[{ label: "N° CEs", c: isDark ? "#3B82F6" : "#2563EB" }, { label: "kWp instalados ÷10", c: isDark ? "#14B8A6" : "#0D9488" }].map(({ label, c }) => (
               <div key={label} className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-sm" style={{ background: c }} />
                 <span className="text-[10px] text-slate-500">{label}</span>
@@ -2056,7 +2056,7 @@ function SlideContratosOR({ d }: { d: HomeSliderProps["orData"] }) {
   const avanceMin = avances.reduce((a, b) => (b.valor < a.valor ? b : a));
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-center bg-portal-gradient overflow-hidden">
+    <div className="relative w-full h-full flex flex-col items-center justify-center bg-portal-gradient overflow-hidden slide-ce">
       <TopAccent color="#3B82F6" />
       <div className="absolute inset-0 bg-gradient-to-br from-blue-900/15 via-transparent to-slate-900/10 pointer-events-none" />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[50%] h-[25%] bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />

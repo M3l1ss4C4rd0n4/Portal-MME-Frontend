@@ -193,7 +193,7 @@ export default function ComunidadesMap({ geoData, puntos, selectedDept, isDark, 
                   <><br /><span style={{ fontSize: 11 }}>Capacidad: <strong>{p.capacidad} kWp</strong></span></>
                 )}
                 {p.inversion_estimada != null && (
-                  <><br /><span style={{ fontSize: 11 }}>Inversión: <strong style={{ color: "#34D399" }}>
+                  <><br /><span style={{ fontSize: 11 }}>Inversión: <strong style={{ color: "var(--ce-kpi-verde)" }}>
                     ${Math.round(p.inversion_estimada).toLocaleString("es-CO")}
                   </strong></span></>
                 )}

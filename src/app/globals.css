@@ -166,6 +166,77 @@ body.ai-panel-open .app-content {
   background-image: radial-gradient(130% 130% at 100% 0%, var(--glow-gold), transparent 70%);
 }
 
+/* ========================================
+   HOME — diapositivas «Comunidades Energéticas» y «Contratos OR 2025»
+   Tema claro «marfil y oro»: misma gramática que los tableros de Comunidades
+   (clase .tema-ce), en un alcance propio (.slide-ce). Ninguna regla de este
+   bloque aplica en modo oscuro ni a las demás diapositivas del carrusel.
+   ======================================== */
+
+/* Fondo: marfil frío con dos halos — oro arriba a la derecha, azul arriba a
+   la izquierda (los mismos tonos del portal). */
+html.light .slide-ce {
+  background-color: #F4F6FB;
+  background-image:
+    radial-gradient(1000px 520px at 90% -10%, rgba(232, 168, 56, 0.18), transparent 62%),
+    radial-gradient(800px 460px at -5% 0%, rgba(59, 130, 246, 0.10), transparent 58%);
+  background-repeat: no-repeat;
+}
+
+/* Velo azul (from-blue-900/15) y óvalo azul: en claro ensucian el fondo hacia
+   gris-lila. Se apagan por su propia clase y no con `.absolute` a secas, que
+   también borraría el TopAccent de 1 px en el borde superior. */
+html.light .slide-ce > .absolute.inset-0,
+html.light .slide-ce > .absolute.bottom-0 { display: none; }
+
+/* Nube dorada central, detrás de las tarjetas, la gráfica y los gauges. Es un
+   pseudo-elemento absoluto: no participa del flex ni cambia ninguna medida. */
+html.light .slide-ce > .z-10::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 58% 46% at 50% 52%, rgba(232, 168, 56, 0.16), rgba(232, 168, 56, 0.07) 45%, transparent 72%);
+  filter: blur(18px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.light .slide-ce > .z-10::before {
+    animation: nube-respira 9s ease-in-out infinite;
+  }
+}
+
+/* Tarjetas KPI (KpiBlock compartido): marfil, borde dorado y barra superior
+   dorada de 3 px en lugar del borde azul. */
+html.light .slide-ce .bg-card-glow-energia {
+  background-color: #FFFFFF;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFCF4 100%);
+  border: 1px solid rgba(232, 168, 56, 0.32);
+  border-top: 3px solid #E8A838;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 30px -16px rgba(15, 23, 42, 0.25);
+}
+
+/* Cifras: la tercera (text-theme-secondary) pasa a azul de marca; las otras
+   dos conservan su color (--text-primary y text-chart-teal ya se remapean). */
+html.light .slide-ce .text-theme-secondary.font-extrabold { color: #1D4ED8; }
+
+/* Legibilidad de los textos pequeños (10–12 px) sobre fondo claro. */
+html.light .slide-ce .text-theme-muted { color: #475569; }
+html.light .slide-ce .text-slate-400,
+html.light .slide-ce .text-slate-500 { color: #475569; }
+html.light .slide-ce .text-slate-500 { font-size: 11px; }
+html.light .slide-ce .text-slate-600 { color: #334155; }
+
+/* Eyebrow de tarjeta KPI y rótulo «Top 12»: ámbar oscuro institucional. */
+html.light .slide-ce [class*="text-theme-muted"][class*="uppercase"] { color: #92400E; }
+
+/* SemiGauge: etiqueta 10 px → 12 px; rótulo «Top 12»: 10 px → 11 px. */
+html.light .slide-ce [class*="text-theme-muted"][class*="text-[10px]"] { color: #334155; font-size: 12px; }
+html.light .slide-ce [class*="text-theme-muted"][class*="text-[10px]"][class*="uppercase"] { color: #92400E; font-size: 11px; }
+
+/* Pista del SemiGauge: gris azulado claro (antes --border-secondary, #E2E8F0). */
+html.light .slide-ce svg path[stroke="var(--border-secondary)"] { stroke: #E5EAF3; }
+
 /* Text colors */
 .text-theme-primary { color: var(--text-primary); }
 .text-theme-secondary { color: var(--text-secondary); }
@@ -527,7 +598,7 @@ html.light svg text[style*="fill:#94A3B8"] { fill: var(--text-primary) !importan
 
   /* ── Fondo blanco en tarjetas ─────────────────────────────────────────── */
   .bg-theme-primary, .bg-theme-secondary, .bg-theme-tertiary,
-  .bg-theme-hover, .bg-dash-chip, .bg-portal-gradient {
+  .bg-theme-hover, .bg-dash-chip, .bg-portal-gradient, .tema-ce {
     background: #ffffff !important;
     background-color: #ffffff !important;
     background-image: none !important;
@@ -719,4 +790,224 @@ html.light svg text[style*="fill:#94A3B8"] { fill: var(--text-primary) !importan
   .carrusel-pista > [aria-hidden="true"] { display: none; }
   .carrusel-mascara { -webkit-mask-image: none; mask-image: none; }
   .pregunta-dorada, .nube-dorada { animation: none; }
+}
+
+/* ========================================
+   TEMA «MARFIL Y ORO» — Tableros de Comunidades Energéticas
+   SOLO TEMA CLARO. La clase .tema-ce se aplica a la raíz de las cuatro
+   páginas (colombia-solar, comunidades, contratos-or, fenoge) desde
+   DashboardLayout. Todas las reglas viven bajo html.light .tema-ce, así que
+   el modo oscuro y el resto de tableros quedan idénticos.
+   ======================================== */
+
+/* Cifras y series de los tableros CE. En oscuro conservan sus tonos actuales
+   (las páginas usan var(--ce-…)); en claro se sustituyen por tonos ≥ 4,5:1
+   sobre blanco, según la paleta institucional. */
+:root {
+  --ce-kpi-gold: var(--color-gold);
+  --ce-kpi-verde: #34D399;
+  --ce-kpi-naranja: #FB923C;
+  --ce-kpi-azul: #60A5FA;
+  --ce-serie-oro: #F59E0B;
+  --ce-serie-azul: #06B6D4;
+  --ce-serie-violeta: #8B5CF6;
+  --ce-fase-1_0: #F59E0B;
+  --ce-fase-1_1: #06B6D4;
+  --ce-fase-CE: #8B5CF6;
+}
+
+html.light .tema-ce {
+  --ce-kpi-gold: #B45309;
+  --ce-kpi-verde: #047857;
+  --ce-kpi-naranja: #C2410C;
+  --ce-kpi-azul: #1D4ED8;
+  --ce-serie-oro: #B45309;
+  --ce-serie-azul: #0F766E;
+  --ce-serie-violeta: #6D28D9;
+  --ce-fase-1_0: #92400E;
+  --ce-fase-1_1: #0F766E;
+  --ce-fase-CE: #6D28D9;
+
+  /* Fondo de página: base fría suave con un halo dorado arriba a la derecha
+     y un halo azul de marca arriba a la izquierda. */
+  background-color: #F4F6FB;
+  background-image:
+    radial-gradient(1100px 480px at 88% -8%, rgba(232, 168, 56, 0.16), transparent 62%),
+    radial-gradient(900px 460px at -6% 0%, rgba(59, 130, 246, 0.10), transparent 58%);
+  background-repeat: no-repeat;
+}
+
+/* ── Título y subtítulo de página ───────────────────────────────────────── */
+html.light .tema-ce h1 {
+  color: #0F172A;
+}
+html.light .tema-ce > div > div > p.text-theme-secondary::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #E8A838, #F5C158 55%, rgba(245, 193, 88, 0));
+}
+
+/* ── Tarjetas: superficie marfil, borde y sombra en dos capas ────────────── */
+html.light .tema-ce .bg-theme-secondary.rounded-2xl {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFCF4 100%);
+  border-color: rgba(232, 168, 56, 0.30);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 10px 28px -14px rgba(15, 23, 42, 0.22);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.light .tema-ce .bg-theme-secondary.rounded-2xl {
+    transition: none;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.light .tema-ce .bg-theme-secondary.rounded-2xl:hover {
+    border-color: rgba(232, 168, 56, 0.60);
+    translate: 0 -1px;
+    box-shadow:
+      0 2px 4px rgba(15, 23, 42, 0.06),
+      0 16px 34px -16px rgba(15, 23, 42, 0.30);
+  }
+}
+
+/* ── Tarjetas KPI: barra dorada superior de 3 px ────────────────────────── */
+html.light .tema-ce .tema-kpi {
+  position: relative;
+}
+html.light .tema-ce .tema-kpi::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, #E8A838, #F5C158 55%, rgba(245, 193, 88, 0));
+}
+/* Etiqueta (eyebrow) de las tarjetas KPI de colombia-solar. */
+html.light .tema-ce .tema-kpi [class*="text-[#64748B]"] {
+  color: #92400E;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* ── Fichas internas (.bg-dash-chip que son fichas, no pistas de progreso) ─ */
+html.light .tema-ce .bg-dash-chip.rounded-xl {
+  background-image: linear-gradient(135deg, #FFF8E6 0%, #FCE9B4 100%);
+  border: 1px solid rgba(232, 168, 56, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #422006;
+}
+html.light .tema-ce .bg-dash-chip.rounded-xl .text-theme-primary {
+  color: #422006;
+}
+html.light .tema-ce .bg-dash-chip.rounded-xl .text-theme-muted {
+  color: #78350F;
+}
+/* Variante neutra azul para fichas sin énfasis (sin cifra en dorado ni
+   etiqueta de fase). Si el navegador no soporta :has(), se queda la dorada. */
+html.light .tema-ce .bg-dash-chip.rounded-xl:not(:has(.text-gold)):not(:has([style*="ce-fase"])) {
+  background-image: linear-gradient(135deg, #F8FAFF 0%, #E9F0FC 100%);
+  border-color: rgba(59, 130, 246, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+html.light .tema-ce .bg-dash-chip.rounded-xl:not(:has(.text-gold)):not(:has([style*="ce-fase"])) .text-theme-primary {
+  color: #0F172A;
+}
+html.light .tema-ce .bg-dash-chip.rounded-xl:not(:has(.text-gold)):not(:has([style*="ce-fase"])) .text-theme-muted {
+  color: #475569;
+}
+
+/* ── Gráficas: título con punto dorado, tooltip y rejilla ───────────────── */
+html.light .tema-ce .text-gold.font-bold.uppercase::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #E8A838;
+  vertical-align: middle;
+}
+html.light .tema-ce .nt {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(232, 168, 56, 0.5);
+  color: #0F172A;
+  box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.25);
+}
+/* Valor del gauge de eficiencia (el color llega como atributo SVG). */
+html.light .tema-ce svg text[fill="var(--color-gold)"] { fill: #B45309; }
+html.light .tema-ce svg text[fill="#F97316"] { fill: #C2410C; }
+html.light .tema-ce svg text[fill="#10B981"] { fill: #047857; }
+
+/* ── Tablas ─────────────────────────────────────────────────────────────── */
+html.light .tema-ce table thead th {
+  background-image: linear-gradient(180deg, #FFF7E0, #FDEFC3);
+  color: #78350F;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+html.light .tema-ce table tbody tr:nth-child(even) {
+  background-color: #FBFCFE;
+}
+html.light .tema-ce table tbody > tr > * {
+  border-color: #EEF2F7;
+}
+html.light .tema-ce table tbody tr[class*="bg-amber-500"] {
+  background-color: #FFF1CC;
+  box-shadow: inset 3px 0 0 #E8A838;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.light .tema-ce table tbody tr:hover {
+    background-color: #FFF8E6;
+  }
+}
+
+/* ── Controles: selectores y entradas ───────────────────────────────────── */
+html.light .tema-ce select,
+html.light .tema-ce input:not([type="checkbox"]):not([type="radio"]) {
+  background-color: #FFFFFF;
+  border-color: #D7DEE9;
+  border-radius: 10px;
+  color: #0F172A;
+}
+html.light .tema-ce select:focus-visible,
+html.light .tema-ce input:focus-visible {
+  outline: none;
+  border-color: #E8A838;
+  box-shadow: 0 0 0 3px rgba(232, 168, 56, 0.45);
+}
+
+/* ── Botones de acción (PDF, Actas de seguimiento): píldora dorada ──────── */
+html.light .tema-ce button[class~="text-xs"][class*="amber-500/40"] {
+  background-image: linear-gradient(180deg, #FBD785, #E8A838);
+  border-color: #D99A1E;
+  color: #422006;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 10px -4px rgba(217, 154, 30, 0.55);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.light .tema-ce button[class~="text-xs"][class*="amber-500/40"]:hover {
+    filter: brightness(1.04);
+  }
+}
+
+/* ── Chips seleccionados (fase, filtros activos) ────────────────────────── */
+html.light .tema-ce .bg-amber-500\/15 {
+  background-color: #FFF1CC;
+  border-color: rgba(232, 168, 56, 0.6);
+}
+
+/* ── Mapas Leaflet ──────────────────────────────────────────────────────── */
+html.light .tema-ce .leaflet-container {
+  border-radius: 14px;
+  border: 1px solid rgba(232, 168, 56, 0.35);
 }
