@@ -190,26 +190,18 @@ src/
 │   └── page.tsx                  # Home dashboard
 │
 ├── components/
-│   ├── ui/                       # Componentes base (11, verificado 2026-09-30 — 4 huérfanos sin importadores se eliminaron en esa fecha)
-│   │   ├── KPICard.tsx
-│   │   ├── SemiGauge.tsx
-│   │   ├── SemiPieChart.tsx
-│   │   ├── MapaColombia.tsx
-│   │   ├── MapaColombiaDynamic.tsx
-│   │   ├── ChartCard.tsx
-│   │   ├── BulletChart.tsx
-│   │   └── ThemeToggle.tsx
-│   ├── charts/                   # Wrappers Nivo (3)
-│   │   ├── BarChart.tsx
-│   │   ├── LineChart.tsx
-│   │   └── PieChart.tsx
-│   └── dashboard/                # [Vacío]
+│   ├── ui/                       # Componentes base (medidores, controles, tooltips, tema)
+│   ├── charts/                   # Wrappers Nivo
+│   ├── dashboard/                # Tarjetas, KPI y gráficas compartidas entre tableros
+│   ├── kpi/                      # Bloques de indicadores
+│   ├── maps/                     # Mapas coropléticos
+│   ├── movil/                    # Navegación de la app móvil
+│   ├── asistente/                # Interfaz del Asistente IA
+│   └── ...
 │
-├── lib/
-│   ├── db.ts                     # Pool PostgreSQL
-│   └── nivo-theme.ts             # Tema compartido Nivo
+├── lib/                          # db.ts (pool PostgreSQL), formatos, lógica de KPI
 │
-├── hooks/                        # [Vacío - crear custom hooks]
+├── hooks/                        # useAsistenteChat, useAsistenteVoz, useHomeSlider, ...
 │
 └── providers/
     └── ThemeProvider.tsx         # Dark/Light mode
@@ -453,7 +445,7 @@ cp .env.example .env
 # Editar .env con credenciales reales
 
 # Inicializar base de datos
-python scripts/init_db.py
+# Aplicar en orden los scripts de sql/migrations/ del repositorio backend
 
 # Ejecutar tests
 pytest tests/ -v
@@ -467,7 +459,7 @@ cd portal-direccion-mme
 # Instalar dependencias
 npm install
 
-# Configurar variables de entorno (no existe .env.local.example — partir de .env.local directamente)
+# Configurar variables de entorno (crear el archivo .env.local; no se versiona)
 nano .env.local
 
 # Build de producción
@@ -677,28 +669,7 @@ python etl/etl_todas_metricas_xm.py --verbose
 
 ---
 
-## Notas de Arquitectura (Validadas por Grafo — 2026-05-01)
-
-> Estas notas complementan la documentación anterior con datos validados mediante Graphify (análisis estático del grafo de código).
-
-### Métricas reales del codebase
-
-| Métrica | Valor |
-|---|---|
-| Archivos analizados | 64 |
-| Nodos en grafo | 172 |
-| Aristas (conexiones) | 133 |
-| Comunidades detectadas | 6 |
-
-### God Component validado
-
-**`src/components/HomeSlider.tsx`** — 1.663 líneas, god component confirmado.
-
-- Importa **5 hooks de React** (`useState`, `useEffect`, `useCallback`, `useRef`, `useMemo`)
-- Importa **3 componentes de Nivo** (`ResponsiveLine`, `ResponsivePie`, `ResponsiveBar`)
-- Contiene tipos inline (`NewsItem`, `HomeSliderProps` con 15+ campos)
-- Mezcla lógica de carrusel, KPIs (`estadoGeneracion`, `estadoPrecio`), formateadores (`fmtCOP`, `fmtNum`), SVG math (`polarToCartesian`, `describeArc`), fetching de noticias y UI de navegación
-- **Recomendación:** extraer funciones a `src/lib/` y `src/services/kpi.ts`
+## Notas de Arquitectura
 
 ### API Routes — Fuentes reales
 
@@ -711,29 +682,15 @@ python etl/etl_todas_metricas_xm.py --verbose
 
 **Nota:** No todos los endpoints usan la misma fuente. Los de `sector` y `subsidios` (raíz) llaman al backend FastAPI vía `backendGet()`. Los de `validaciones` y `deficit-historico` usan el pool PostgreSQL directo.
 
-### Corrección 2026-09-30 — esta sección estaba desactualizada
-
-- `src/hooks/` — **no está vacío**: tiene `useAsistenteChat.ts` (3 importadores), `useAsistenteVoz.ts`
-  (2), `useDiagnosticosIA.ts` (1) y `useHomeSlider.ts` (1), todos con uso real confirmado.
-- `src/components/dashboard/` — **no está vacío**: `Card.tsx` y `KpiChip.tsx` tienen 15+
-  importadores reales en distintos dashboards.
-- `~/documentacion-tecnica/` **no contiene** ninguno de los 5 archivos listados
-  abajo — solo tiene `SKILL_PACK_CLAUDE.md` y una subcarpeta `manual tecnico/` con el manual de
-  accesos en `.docx`. Los 5 archivos de arquitectura/grafo nunca se generaron o se borraron; no
-  enlazar a ellos como si existieran.
-
 ---
 
 ## Documentación Adicional
 
-- [Guía de Onboarding](./docs/GUIA_ONBOARDING.md) *(backend — este frontend no tiene copia propia; usar la del repo `server`)*
-- [Troubleshooting](./docs/GUIA_TROUBLESHOOTING.md) *(backend)*
-- [API Documentation](./docs/GUIA_USO_API.md) *(backend, reescrita 2026-09-30, endpoints reales)*
+- [Guía de Onboarding](https://github.com/M3l1ss4C4rd0n4/Portal-MME-Backend/blob/main/docs/GUIA_ONBOARDING.md) *(backend — este frontend no tiene copia propia; usar la del repo `server`)*
+- [Troubleshooting](https://github.com/M3l1ss4C4rd0n4/Portal-MME-Backend/blob/main/docs/GUIA_TROUBLESHOOTING.md) *(backend)*
+- [API Documentation](https://github.com/M3l1ss4C4rd0n4/Portal-MME-Backend/blob/main/docs/GUIA_USO_API.md) *(backend, reescrita 2026-09-30, endpoints reales)*
 
-> Los 4 enlaces que había aquí apuntaban a `./docs/...` de **este** repo, pero `docs/` en el
-> frontend solo tiene un `.json` de grafo — esos archivos viven en el repo `server`
-> (`~/server/docs/`). Corregido 2026-09-30; se retiró "Arquitectura Detallada"
-> porque `ARQUITECTURA_E2E.md` no existe en ninguno de los dos repos.
+> Estos documentos viven en el repositorio del backend (`server/docs/`).
 
 ---
 
@@ -746,5 +703,5 @@ Dirección de Energía Eléctrica
 
 ---
 
-*Documentación actualizada: 29 de noviembre de 2026*  
+*Documentación actualizada: 12 de diciembre de 2026*  
 *Versión: 5.1*
