@@ -76,7 +76,13 @@ export default function DetalleEmpresasPage() {
   /* Los filtros se leen de la URL al montar, igual que en el tablero de Pagos.
    * Es lo que permite que la captura de Playwright del informe PDF abra la
    * página ya filtrada: sin esto el PDF saldría siempre con el tablero
-   * completo, da igual lo que el usuario tuviera puesto. */
+   * completo, da igual lo que el usuario tuviera puesto.
+   *
+   * La URL solo existe en el cliente: leerla al montar es la sincronización
+   * con un sistema externo que describe la regla. Inicializar el estado en un
+   * initializer provocaría una diferencia de hidratación entre servidor y
+   * cliente, así que se mantiene el efecto y se documenta la excepción. */
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     if (sp.has("empresa")) setFiltros({ empresa: sp.getAll("empresa") });
@@ -92,6 +98,7 @@ export default function DetalleEmpresasPage() {
       setPeriodoAplicado(rango);
     }
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // El estado de carga se marca al disparar el cambio, no dentro del efecto:
   // un setState síncrono en el cuerpo del efecto provoca un render extra.

@@ -5,6 +5,11 @@
 **Última actualización:** 2026-05-02  
 **Generado por:** Análisis de PROPUESTA_MAESTRA.md + git log
 
+> **Histórico (congelado el 2026-12-12):** este tablero refleja el estado de mayo de 2026 y
+> no se actualizó con los cambios de octubre-diciembre. Para el estado vigente, usar
+> `PROPUESTA_MAESTRA.md` y `AGENTS.md`; las líneas de HomeSlider y los estados DT de este
+> archivo pueden estar desactualizados.
+
 ---
 
 ## Fase 1: Limpieza (IN PROGRESS)

@@ -1,7 +1,7 @@
 # Propuesta Maestra — Portal Direccion MME
 
 > Estado actual documentado mediante analisis de grafo (Graphify v0.6.2)  
-> Fecha: 2026-05-01  
+> Fecha: 2026-05-01 · **Revisado: 2026-12-12** (Next.js 16.2.12, producción en el puerto 3001)
 > Agentes: Kimi + Claude (colaborativo)  
 > Version: 1.0  
 > Clasificacion: Documento vivo — actualizar tras cada cambio arquitectonico significativo
@@ -377,7 +377,7 @@ energia · fenoge · pagos · presupuesto · subsidios · supervision · validac
 
 | Puerto | Destino | Ruta |
 |---|---|---|
-| 80/443 | portal-mme:3000 | / (frontend) |
+| 80/443 | portal-mme:3001 | / (frontend) |
 | 80/443 | portal-api:8000 | /api/ (API REST) |
 | 80/443 | dash-mme:8050 | /dash/ (dashboard legacy) |
 
@@ -939,7 +939,7 @@ npm run dev
 ```bash
 curl -s http://localhost:8000/health | python3 -m json.tool   # API
 curl -s http://localhost:8050/ | head -c 50                   # Dash
-curl -s http://localhost:3000/ | head -c 50                   # Portal
+curl -s http://localhost:3001/api/health/ | head -c 50         # Portal
 ```
 
 ### Ejecutar tests aislados

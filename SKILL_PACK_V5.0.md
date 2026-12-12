@@ -5,9 +5,9 @@
 > **Filosofía:** Un marco teórico perfecto que mata la base de datos en producción no es un marco perfecto.
 > La física del hardware manda, y la aritmética de los LLMs miente.
 >
-> **Aplicable a:** Portal Dirección MME Frontend (Next.js 15 + React 19 + TypeScript estricto + Tailwind v4)
-> **Backend referencia:** `~/server/SKILL_PACK_V5.0.md`
-> **Fecha:** 2026-05-02
+> **Aplicable a:** Portal Dirección MME Frontend (Next.js 16.2.12 + React 19 + TypeScript estricto + Tailwind v4)
+> **Backend referencia:** `~/server/SKILL_PACK_V4.1.md`
+> **Fecha:** 2026-05-02 · **Revisado:** 2026-12-12 (puerto de producción 3001; `npm run dev` usa 3000)
 
 ---
 
@@ -28,9 +28,9 @@ $ pwd
 **PROYECTO = FRONTEND:**
 - Leer: `~/portal-direccion-mme/AGENTS.md`
 - Build: `npm run build`
-- Tests: `npx tsc --noEmit` (no hay tests unitarios aún)
+- Tests: `npx tsc --noEmit` y `npx vitest run` (152 pruebas)
 - Servicio: `pm2 restart portal-mme`
-- Health: `curl http://localhost:3000/`
+- Health: `curl http://localhost:3001/api/health/`
 - God file: `src/components/HomeSlider.tsx` (1.663 líneas)
 - DB: `getPool()` de `src/lib/db.ts`
 
@@ -75,7 +75,7 @@ cat ~/portal-direccion-mme/.knowledge/errors.md 2>/dev/null | tail -30
 
 # 4. Verificar estado de servicios (baseline rápido)
 pm2 status --no-color 2>/dev/null | grep -E "portal"
-curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/ 2>/dev/null
+curl -s -o /dev/null -w "%{http_code}" http://localhost:3001/ 2>/dev/null
 ```
 
 **Output esperado:** Agente sabe en qué proyecto está, tiene cache de tamaños, conoce errores recientes, y tiene baseline de salud de servicios.
@@ -282,7 +282,7 @@ FASE 1: OBSERVAR → ¿Qué ESTADO observable tengo?
 ├─ Ejemplo:
 │  ├─ pytest -q --tb=no > /tmp/baseline_tests.txt
 │  ├─ npm run build 2>&1 | tail -10 > /tmp/baseline_build.txt
-│  ├─ curl -s http://localhost:3000/ | head -1 > /tmp/baseline_health.txt
+│  ├─ curl -s http://localhost:3001/ | head -1 > /tmp/baseline_health.txt
 │  ├─ psql -d portal_energetico -c "SELECT COUNT(*) FROM tabla" > /tmp/baseline_count.txt
 │  └─ pg_size_pretty(pg_relation_size('tabla')) → /tmp/baseline_size.txt
 └─ SIN este baseline escrito, las fases 6-7 fallarán (no hay qué comparar)
@@ -1390,7 +1390,7 @@ cd ~/portal-direccion-mme && npm run build 2>&1 | tail -5
 
 # Health
 curl -s http://localhost:8000/health | head -1
-curl -s http://localhost:3000/ | head -1
+curl -s http://localhost:3001/ | head -1
 
 # Datos — Ver tabla de tamaños y métodos en Skill 9.1
 # Servicios
@@ -1732,7 +1732,7 @@ $ cd ~/portal-direccion-mme && npm run build 2>&1 | tail -5
 
 Baseline de servicio:
 ```bash
-$ curl -s http://localhost:3000/ | head -1
+$ curl -s http://localhost:3001/ | head -1
 <!DOCTYPE html><html>
 ```
 → Portal: OK
@@ -2179,10 +2179,10 @@ Ubicación: `~/portal-direccion-mme/.knowledge/regulatory-fixtures/`
 npm run build
 
 # Generar screenshots de referencia (requiere playwright)
-npx playwright screenshot http://localhost:3000/ /tmp/baseline_home.png
+npx playwright screenshot http://localhost:3001/ /tmp/baseline_home.png
 
 # DESPUÉS del cambio
-npx playwright screenshot http://localhost:3000/ /tmp/post_home.png
+npx playwright screenshot http://localhost:3001/ /tmp/post_home.png
 
 # Comparar (permite 2% de diferencia por anti-aliasing)
 npx pixelmatch /tmp/baseline_home.png /tmp/post_home.png /tmp/diff.png 0.02
@@ -2292,7 +2292,7 @@ Ubicación: `.github/pull_request_template.md`
 ```bash
 # MINUTO 0-5: Diagnóstico rápido
 pm2 status | grep portal
-curl -sI https://portaldireccionee.minenergia.gov.co | head -1
+curl -sI https://portaldireccionenergia.minenergia.gov.co | head -1
 pm2 logs portal-mme --lines 50 --nostream
 
 # MINUTO 5-10: Rollback si es cambio reciente
@@ -2302,7 +2302,7 @@ git revert HEAD
 npm run build && pm2 restart portal-mme
 
 # MINUTO 10-15: Verificar y escalar si persiste
-curl -s http://localhost:3000/ | head -1
+curl -s http://localhost:3001/ | head -1
 # Si sigue caído → ESCALAR A HUMANO con:
 # - Timestamp
 # - Último commit exitoso
@@ -2438,7 +2438,7 @@ grep -n "generation_service\|GenerationService" ~/server/core/container.py | hea
 
 | Servicio | Tipo | Puerto | Comando health | Logfile |
 |---|---|---|---|---|
-| **portal-mme** | Next.js (frontend) | 3000 | `curl http://localhost:3000/` | `pm2 logs portal-mme` |
+| **portal-mme** | Next.js (frontend) | 3001 | `curl http://localhost:3001/api/health/` | `pm2 logs portal-mme` |
 | **portal-api** | FastAPI (backend, systemd) | 8000 | `curl http://localhost:8000/health` | `journalctl -u portal-api.service --no-pager -n 50` |
 | **whatsapp-bot** | FastAPI + venv | 8001 | `curl http://localhost:8001/health` | `systemctl status whatsapp-bot --no-pager` |
 | **telegram-polling** | Python polling | — | `systemctl status telegram-polling --no-pager` | `~/server/logs/telegram.log` |
@@ -2448,7 +2448,7 @@ grep -n "generation_service\|GenerationService" ~/server/core/container.py | hea
 **BASELINE RÁPIDO DE SALUD (máx 30 segundos):**
 ```bash
 echo "=== PM2 Status ===" && pm2 status --no-color | grep -E "portal"
-echo "=== Frontend Health ===" && curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/ && echo ""
+echo "=== Frontend Health ===" && curl -s -o /dev/null -w "%{http_code}" http://localhost:3001/ && echo ""
 echo "=== Backend Health ===" && curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/health && echo ""
 echo "=== WhatsApp Bot Health ===" && systemctl is-active whatsapp-bot && echo "active" || echo "inactive"
 ```

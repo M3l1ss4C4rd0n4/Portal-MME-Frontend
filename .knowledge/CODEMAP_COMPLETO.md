@@ -1,6 +1,6 @@
 # CODEMAP COMPLETO — Portal Dirección MME + Servidor
 
-> **Generado:** 2026-05-25 · **Última actualización:** 2026-08-02 · **Grafo unificado:** `graphify-out/merged-full-graph.json` (7.950 nodos, 19.535 aristas)
+> **Generado:** 2026-05-25 · **Última actualización:** 2026-12-12 · **Grafo unificado:** `graphify-out/merged-full-graph.json` (7.950 nodos, 19.535 aristas)
 > **Consulta rápida:** `graphify query "<tema>" --graph graphify-out/merged-full-graph.json --budget 2000`
 > **Docs TF-IDF:** `python3 ~/search_docs.py "<pregunta>"` (748 fragmentos, 23 docs)
 
@@ -12,11 +12,11 @@
 ┌─────────────────────────────────────────────────────────────────────────┐
 │  USUARIO (navegador)                                                    │
 └───────────────────────────────┬─────────────────────────────────────────┘
-                                │ HTTPS :3000
+                                │ HTTPS :443 → nginx → :3001
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
-│  PORTAL Next.js 15  (~/portal-direccion-mme)            │
-│  PM2: portal-mme · colombia-solar                                       │
+│  PORTAL Next.js 16.2.12  (~/portal-direccion-mme)                        │
+│  PM2: portal-mme (colombia-solar corre aparte)                           │
 │  BFF: src/app/api/*/route.ts (20 endpoints)                             │
 │  UI:  HomeSlider + dashboards + slides Nivo                             │
 └───────────────┬─────────────────────────────┬───────────────────────────┘
@@ -233,7 +233,7 @@
 
 | Proceso | Rol |
 |---------|-----|
-| `portal-mme` | Next.js :3000 |
+| `portal-mme` | Next.js :3001 |
 | `colombia-solar` | App Colombia Solar |
 
 ---

@@ -93,7 +93,7 @@ El proyecto usa Tailwind CSS v4 con CSS-first configuration.
 ### Variables de Tema
 
 ```css
-/* Modo oscuro por defecto */
+/* Modo claro por defecto; el oscuro sigue disponible con el conmutador */
 :root {
   --bg-primary: #060B14;
   --bg-secondary: #0F172A;
@@ -195,8 +195,14 @@ PGUSER=mme_user
 PGPASSWORD=<password>
 
 # Opcional
-NEXT_PUBLIC_SITE_URL=https://portaldireccionee.minenergia.gov.co
+NEXT_PUBLIC_SITE_URL=https://portaldireccionenergia.minenergia.gov.co
 ```
+
+> **Actualizado 2026-12-11:** el dominio definitivo del portal es
+> `portaldireccionenergia.minenergia.gov.co`. `portaldireccionee` ya no resuelve;
+> `portalenergetico` sigue resolviendo y respondiendo 200 por el WAF como portal legado
+> (certificado de origen vencido, tapado por el comodín del WAF). No usar ese dominio como
+> principal ni compartirlo con terceros.
 
 ---
 
@@ -429,7 +435,7 @@ npm run build --verbose
 
 ---
 
-*Documento actualizado: 29 de noviembre de 2026*
+*Documento actualizado: 12 de diciembre de 2026*
 
 ---
 

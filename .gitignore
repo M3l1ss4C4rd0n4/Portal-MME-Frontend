@@ -30,6 +30,7 @@ graphify-out/*.pre-*
 /.next/
 /.next.bak*/
 /.next.staging/
+/.next.ci/
 /out/
 
 # production

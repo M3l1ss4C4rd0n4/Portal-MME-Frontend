@@ -46,7 +46,7 @@ El **Portal de Dirección MME** es una plataforma de business intelligence que i
 | **Dashboard Legacy** | Dash (Python) | 8050 | 17 tableros analíticos legacy |
 | **Base de Datos** | PostgreSQL 16 | 5432 | Almacenamiento centralizado |
 | **Cache** | Redis | 6379 | Cache de consultas frecuentes |
-| **App Android (demostración)** | Capacitor | — | APK de demostración, no publicada en tienda |
+| **App móvil EnergIA (Android)** | Capacitor 7 | — | APK 1.0.0 firmado, con uso sin conexión; distribución directa, no publicada en tienda |
 
 ### Dashboards Disponibles
 
@@ -56,11 +56,12 @@ El **Portal de Dirección MME** es una plataforma de business intelligence que i
 > todo lo de Hidrocarburos — el contenido se oculta, no se elimina: el ETL de SICOM y los datos en
 > Postgres siguen activos. El 28-oct se agregó el tablero IPEM.
 >
-> **Novedades de noviembre de 2026:** vistas móviles para pantallas de 360 px en los tableros,
-> PWA instalable (`src/app/manifest.ts`, `public/sw.js`) y una **aplicación Android de demostración**
-> distribuida como APK, **no publicada en tienda**. El Asistente incorpora historial de chats y
-> filtro por período. Next.js se actualizó a 16.2.12 y las rutas de API dejaron de devolver al
-> navegador el texto de error interno.
+> **Novedades de noviembre y diciembre de 2026 (actualizado 2026-12-11):** vistas móviles para pantallas de 360 px en los tableros,
+> PWA instalable (`src/app/manifest.ts`, `public/sw.js`) y la **app móvil EnergIA** (Capacitor) en
+> **versión 1.0.0 firmada**, con uso sin conexión y distribución directa — **no publicada en tienda**.
+> El Asistente incorpora historial de chats y filtro por período. Next.js se actualizó a 16.2.12 y
+> las rutas de API dejaron de devolver al navegador el texto de error interno. El Informe Semanal de
+> Dirección de Energía ya se consulta como tablero nativo en `/informe-direccion-energia`.
 
 | Dashboard | Estado | Fuente de Datos | Descripción |
 |-----------|--------|-----------------|-------------|

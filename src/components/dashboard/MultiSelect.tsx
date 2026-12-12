@@ -53,16 +53,15 @@ export default function MultiSelect({
   useEffect(() => {
     if (!open) return;
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        // Al cerrar se olvida la búsqueda: si no, al reabrir la lista aparece
+        // recortada por un texto que el usuario ya no ve.
+        setBusqueda("");
+        setOpen(false);
+      }
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
-  }, [open]);
-
-  // Al cerrar se olvida la búsqueda: si no, al reabrir la lista aparece
-  // recortada por un texto que el usuario ya no ve.
-  useEffect(() => {
-    if (!open) setBusqueda("");
   }, [open]);
 
   // Se filtra sobre la etiqueta y no sobre el valor: en el filtro de empresas
@@ -102,7 +101,10 @@ export default function MultiSelect({
       </label>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (open) setBusqueda("");
+          setOpen(!open);
+        }}
         style={{ minWidth }}
         className="bg-theme-primary text-theme-primary text-xs border border-theme-card rounded px-2 py-1.5 max-sm:min-h-[44px] flex items-center gap-1 hover:border-amber-500/50 focus:outline-none focus:border-amber-500 transition-colors"
       >
