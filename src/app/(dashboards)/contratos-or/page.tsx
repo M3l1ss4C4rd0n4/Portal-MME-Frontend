@@ -12,7 +12,7 @@ import { TooltipSeguro } from "@/components/ui/TooltipSeguro";
 import AvancePorProyectoChart from "@/components/charts/AvancePorProyectoChart";
 import DepartmentIcon from "@/components/ui/DepartmentIcon";
 
-import { getNivoTheme } from "@/lib/nivo-theme";
+import { getNivoTheme, getNivoThemeCE } from "@/lib/nivo-theme";
 import { useIsNarrow } from "@/hooks/useIsNarrow";
 import { MapPin, Landmark, ClipboardList, HardHat, Home, Users } from "lucide-react";
 
@@ -372,7 +372,7 @@ function CurvaSChart({
 // ─── Page ─────────────────────────────────────────────────────────────────
 export default function ContratosORPage() {
   const { resolvedTheme } = useTheme();
-  const T = getNivoTheme(resolvedTheme === "dark");
+  const T = getNivoThemeCE(resolvedTheme === "dark");
   const isDark = resolvedTheme === "dark";
   const [data, setData] = useState<ContratosData>(DEFAULT);
   const [ratios, setRatios] = useState<RatiosConsolidados | null>(null);
@@ -697,13 +697,13 @@ export default function ContratosORPage() {
 
   return (
     <DashboardLayout title="Contratos OR 2025"
-      downloadTablero="contratos-or" headerActions={headerActions}
+      downloadTablero="contratos-or" headerActions={headerActions} className="tema-ce"
       subtitle={`Seguimiento de contratos de operadores de red — avances físico y financiero${ultimaActualizacion ? "  ·  Última actualización: " + ultimaActualizacion : ""}`}
       downloadParams={{ operadorDeRed: operadorSeleccionado }}>
 
       {/* ── Row 1: KPIs + Gauges ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-5">
-        <Card delay={0.05}>
+        <Card delay={0.05} className="tema-kpi">
           <span className="text-gold font-bold uppercase tracking-widest text-[11px]">RESUMEN</span>
           <div className="grid grid-cols-2 gap-3 mt-4 mb-4">
             <KpiChip label="N° Contratos" value={data.nContratos} accent />
@@ -764,7 +764,7 @@ export default function ContratosORPage() {
           </div>
         </Card>
 
-        <Card delay={0.15} className="flex flex-col">
+        <Card delay={0.15} className="tema-kpi flex flex-col">
           <div className="flex-1">
             <span className="text-gold font-bold uppercase tracking-widest text-[11px]">IMPACTO ESTIMADO</span>
             <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3 mt-4">
